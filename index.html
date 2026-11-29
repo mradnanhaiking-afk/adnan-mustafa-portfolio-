@@ -6,6 +6,7 @@
 
 <title>Adnan Mustafa | Personal Portfolio</title>
 <meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor, Digital Marketing Learner and Technology Enthusiast.">
+<meta name="theme-color" content="#050505">
 
 <style>
 :root {
@@ -52,9 +53,7 @@ a {
   overflow: hidden;
   opacity: 1;
   visibility: visible;
-  transition:
-    opacity 1.2s ease,
-    visibility 1.2s ease;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
 }
 
 .intro.is-leaving {
@@ -73,19 +72,42 @@ a {
   background: #000;
 }
 
-/* INTRO DARK CINEMATIC OVERLAY */
+/* MOBILE VIDEO ROTATION: 16:9 TO PORTRAIT DISPLAY */
+
+@media (max-width: 750px) and (orientation: portrait) {
+
+  .intro video {
+    position: absolute;
+
+    width: 100vh;
+    height: 100vw;
+
+    max-width: none;
+    max-height: none;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+}
+
+/* INTRO CINEMATIC OVERLAY */
 
 .intro::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at center,
-      transparent 40%,
-      rgba(0,0,0,.22) 100%
-    );
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0,0,0,.22) 100%
+  );
 }
 
 /* NAVIGATION */
@@ -146,7 +168,7 @@ nav a:hover {
     #050505;
 }
 
-/* RED SMOKE LAYERS */
+/* RED SMOKE */
 
 .smoke {
   position: absolute;
@@ -223,6 +245,7 @@ nav a:hover {
   position: relative;
   z-index: 4;
   max-width: 590px;
+  animation: fadeUp 1s ease forwards;
 }
 
 .eyebrow {
@@ -276,7 +299,7 @@ nav a:hover {
   border-color: #555;
 }
 
-/* PHOTO BLENDING */
+/* HERO PHOTO */
 
 .hero-photo {
   position: absolute;
@@ -487,14 +510,11 @@ footer {
     opacity: 0;
     transform: translateY(25px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.hero-content {
-  animation: fadeUp 1s ease forwards;
 }
 
 /* MOBILE */
@@ -560,6 +580,7 @@ footer {
 }
 
 @media(max-width:380px) {
+
   nav {
     gap: 7px;
   }
@@ -567,41 +588,50 @@ footer {
   nav a {
     font-size: 9px;
   }
+
 }
 
+/* REDUCED MOTION */
+
 @media(prefers-reduced-motion:reduce) {
+
   * {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
   }
+
 }
 </style>
 </head>
 
 <body class="intro-active">
 
-<!-- FULLSCREEN VIDEO INTRO -->
+<!-- CINEMATIC VIDEO INTRO -->
 
 <div class="intro" id="cinematic-intro">
+
   <video
     id="intro-video"
     autoplay
+    muted
     playsinline
     preload="auto"
     disablepictureinpicture
     controlslist="nodownload nofullscreen noremoteplayback"
   >
     <source
-<source
-  src="https://raw.githubusercontent.com/mradnanhaiking-afk/adnan-mustafa-portfolio-/main/WhatsApp%20Video%202026-11-28%20at%209.02.37%20PM.mp4"
-  type="video/mp4"
->
+      src="https://raw.githubusercontent.com/mradnanhaiking-afk/adnan-mustafa-portfolio-/main/WhatsApp%20Video%202026-11-28%20at%209.02.37%20PM.mp4"
+      type="video/mp4"
     >
   </video>
+
 </div>
 
+<!-- HEADER -->
+
 <header>
+
   <div class="logo">ADNAN.</div>
 
   <nav>
@@ -611,9 +641,10 @@ footer {
     <a href="#work">Work</a>
     <a href="#contact">Contact</a>
   </nav>
+
 </header>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <div class="hero" id="home">
 
@@ -662,6 +693,7 @@ footer {
   <div class="about-grid">
 
     <div>
+
       <div class="section-label">WHO AM I?</div>
 
       <h2 class="section-title">
@@ -674,15 +706,18 @@ footer {
         I enjoy learning new skills, experimenting with ideas
         and creating things that make an impact.
       </p>
+
     </div>
 
     <div class="about-box">
+
       <p>
         My journey is about continuous learning and creativity.
         From designing and editing to exploring web development
         and digital marketing, I believe every new skill is
         another opportunity to create something meaningful.
       </p>
+
     </div>
 
   </div>
@@ -890,12 +925,17 @@ footer {
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
   © 2026 Adnan Mustafa. Built with creativity.
 </footer>
 
+<!-- INTRO JAVASCRIPT -->
+
 <script>
 (() => {
+
   const intro = document.getElementById("cinematic-intro");
   const video = document.getElementById("intro-video");
 
@@ -907,6 +947,7 @@ footer {
   let finished = false;
 
   function finishIntro() {
+
     if (finished) return;
 
     finished = true;
@@ -919,34 +960,44 @@ footer {
     setTimeout(() => {
       intro.remove();
     }, 1300);
+
   }
 
-  // Play video automatically
-  video.muted = false;
+  // Autoplay video silently
+
+  video.muted = true;
 
   const playPromise = video.play();
 
   if (playPromise !== undefined) {
+
     playPromise.catch(() => {
-      // Browser autoplay fallback
-      video.muted = true;
-      video.play().catch(() => {
-        // If playback is blocked, show the page
-        finishIntro();
-      });
+      finishIntro();
     });
+
   }
 
-  // Reveal portfolio only when video ends
+  // When video ends
+
   video.addEventListener("ended", finishIntro);
 
-  // Handle video loading or playback errors
+  // If video fails
+
   video.addEventListener("error", finishIntro);
 
-  // If the video cannot start, avoid a permanently blocked page
+  // If video cannot load
+
   video.addEventListener("stalled", () => {
-    if (video.readyState === 0) finishIntro();
+
+    if (video.readyState === 0) {
+      finishIntro();
+    }
+
   });
+
+  // If video never starts loading
+
+  video.addEventListener("abort", finishIntro);
 
 })();
 </script>
