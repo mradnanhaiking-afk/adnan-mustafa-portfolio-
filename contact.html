@@ -23,12 +23,7 @@
   --border: rgba(255,255,255,.09);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -75,10 +70,7 @@ header {
 
 .logo span { color: var(--red); }
 
-nav {
-  display: flex;
-  gap: 27px;
-}
+nav { display: flex; gap: 27px; }
 
 nav a {
   color: #aaa;
@@ -208,7 +200,6 @@ nav a:hover, nav a.active { color: var(--red); }
 }
 
 .form-panel h2 { margin-bottom: 8px; }
-
 .form-panel .description { margin-bottom: 28px; }
 
 .form-grid {
@@ -279,6 +270,12 @@ nav a:hover, nav a.active { color: var(--red); }
   box-shadow: 0 10px 30px rgba(255,38,56,.15);
 }
 
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
 .form-note {
   text-align: center;
   color: #666;
@@ -306,6 +303,58 @@ nav a:hover, nav a.active { color: var(--red); }
   border-color: var(--red);
 }
 
+/* SUCCESS SCREEN */
+
+.success-state {
+  display: none;
+  text-align: center;
+  padding: 45px 15px 35px;
+  animation: successReveal .6s ease both;
+}
+
+.success-icon {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 25px;
+  border: 1px solid rgba(53,208,127,.35);
+  background: rgba(53,208,127,.09);
+  color: #35d07f;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  box-shadow: 0 0 35px rgba(53,208,127,.10);
+}
+
+.success-state h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.success-state h2 span { color: #35d07f; }
+
+.success-state p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+.success-line {
+  width: 55px;
+  height: 3px;
+  background: var(--red);
+  margin: 25px auto 0;
+  border-radius: 5px;
+}
+
+@keyframes successReveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 footer {
   border-top: 1px solid var(--border);
   padding: 27px 7%;
@@ -318,6 +367,7 @@ footer span { color: var(--red); }
 
 @media(max-width: 850px) {
   header { padding: 0 5%; }
+
   nav {
     display: none;
     position: absolute;
@@ -330,6 +380,7 @@ footer span { color: var(--red); }
     flex-direction: column;
     gap: 22px;
   }
+
   nav.show { display: flex; }
   .menu-btn { display: block; }
   .container { width: 90%; }
@@ -342,6 +393,7 @@ footer span { color: var(--red); }
   .info-panel, .form-panel { padding: 24px 19px; }
   .form-grid { grid-template-columns: 1fr; gap: 0; }
   .field.full { grid-column: auto; }
+  .success-state h2 { font-size: 25px; }
 }
 </style>
 </head>
@@ -360,7 +412,7 @@ footer span { color: var(--red); }
     <a href="contact.html" class="active">CONTACT</a>
   </nav>
 
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
 </header>
 
 <main>
@@ -408,7 +460,7 @@ footer span { color: var(--red); }
       </div>
 
       <div class="social-row">
-        <a href="https://github.com/mradnanhaiking-afk" target="_blank">GitHub ↗</a>
+        <a href="https://github.com/mradnanhaiking-afk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="mailto:mradnanmustafa9@gmail.com">Email ↗</a>
       </div>
     </div>
@@ -416,7 +468,7 @@ footer span { color: var(--red); }
     <div class="form-panel">
       <div class="section-label">SEND A MESSAGE</div>
       <h2>Start a Conversation.</h2>
-      <p class="description">
+      <p class="description" id="panelDescription">
         Fill out the form below. I'll get back to you as soon as possible.
       </p>
 
@@ -459,10 +511,22 @@ footer span { color: var(--red); }
         </div>
 
         <button type="submit" class="submit-btn">SEND MESSAGE ↗</button>
-        <p class="form-note" id="formNote">
-          Your message will be handled securely once the database is connected.
+        <p class="form-note" id="formNote" aria-live="polite">
+          Your message will be handled securely.
         </p>
       </form>
+
+      <!-- Shown only after successful submission -->
+      <div class="success-state" id="successState" role="status" aria-live="polite">
+        <div class="success-icon">✓</div>
+        <h2>MESSAGE <span>RECEIVED.</span></h2>
+        <p>
+          Your message has been submitted successfully.
+          Thank you for reaching out. I'll get back to you as soon as possible.
+        </p>
+        <div class="success-line"></div>
+      </div>
+
     </div>
 
   </section>
@@ -480,12 +544,18 @@ function toggleMenu() {
   document.getElementById('navigation').classList.toggle('show');
 }
 
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
+const contactForm = document.getElementById('contactForm');
+const successState = document.getElementById('successState');
+const panelDescription = document.getElementById('panelDescription');
+
+contactForm.addEventListener('submit', async function(e) {
   e.preventDefault();
 
   const form = this;
   const button = form.querySelector('.submit-btn');
   const note = document.getElementById('formNote');
+
+  if (button.disabled) return;
 
   const data = {
     name: form.elements.namedItem('name').value.trim(),
@@ -498,6 +568,7 @@ document.getElementById('contactForm').addEventListener('submit', async function
   button.disabled = true;
   button.textContent = 'SENDING...';
   note.textContent = 'Please wait...';
+  note.style.color = '#929292';
 
   try {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
@@ -515,20 +586,21 @@ document.getElementById('contactForm').addEventListener('submit', async function
       throw new Error(await response.text());
     }
 
-    note.textContent = 'Message sent successfully!';
-    note.style.color = '#35d07f';
-    form.reset();
+    // Hide the form only after Supabase confirms success.
+    form.style.display = 'none';
+    panelDescription.style.display = 'none';
+    successState.style.display = 'block';
 
   } catch (error) {
     console.error('Supabase error:', error);
     note.textContent = 'Message could not be sent. Please try again.';
     note.style.color = '#ff2638';
 
-  } finally {
     button.disabled = false;
     button.textContent = 'SEND MESSAGE ↗';
   }
 });
 </script>
+
 </body>
 </html>
