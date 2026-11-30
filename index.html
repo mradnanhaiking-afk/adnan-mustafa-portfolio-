@@ -8,11 +8,33 @@
 <meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor, Digital Marketing Learner and Technology Enthusiast.">
 <meta name="theme-color" content="#050505">
 
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
+
+/* =========================
+   CUSTOM FONTS
+========================= */
+
+@font-face {
+  font-family: "Blanka";
+  src: url("./assets/fonts/Blanka.otf") format("opentype");
+  font-display: swap;
+}
+
+/* =========================
+   ROOT
+========================= */
+
 :root {
   --red: #ff2525;
   --dark: #050505;
   --muted: #a5a5a5;
+  --heading-font: "Blanka", sans-serif;
+  --body-font: "Space Grotesk", sans-serif;
 }
 
 * {
@@ -25,7 +47,7 @@
 body {
   background: var(--dark);
   color: white;
-  font-family: Arial, sans-serif;
+  font-family: var(--body-font);
   overflow-x: hidden;
 }
 
@@ -38,7 +60,18 @@ a {
   text-decoration: none;
 }
 
-/* FULLSCREEN VIDEO INTRO */
+/* HEADINGS */
+
+h1, h2, h3,
+.logo,
+.background-name {
+  font-family: var(--heading-font);
+  font-weight: normal;
+}
+
+/* =========================
+   VIDEO INTRO
+========================= */
 
 .intro {
   position: fixed;
@@ -72,31 +105,20 @@ a {
   background: #000;
 }
 
-/* MOBILE VIDEO ROTATION: 16:9 TO PORTRAIT DISPLAY */
-
 @media (max-width: 750px) and (orientation: portrait) {
-
   .intro video {
     position: absolute;
-
     width: 100vh;
     height: 100vw;
-
     max-width: none;
     max-height: none;
-
     top: 50%;
     left: 50%;
-
     transform: translate(-50%, -50%) rotate(90deg);
-
     object-fit: cover;
     object-position: center;
   }
-
 }
-
-/* INTRO CINEMATIC OVERLAY */
 
 .intro::after {
   content: "";
@@ -110,7 +132,9 @@ a {
   );
 }
 
-/* NAVIGATION */
+/* =========================
+   NAVIGATION
+========================= */
 
 header {
   position: fixed;
@@ -128,9 +152,8 @@ header {
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 3px;
+  font-size: 30px;
+  letter-spacing: 2px;
   color: var(--red);
 }
 
@@ -149,7 +172,9 @@ nav a:hover {
   color: var(--red);
 }
 
-/* HERO */
+/* =========================
+   HERO
+========================= */
 
 .hero {
   min-height: 100vh;
@@ -216,8 +241,7 @@ nav a:hover {
   transform: translateY(-50%);
   text-align: center;
   font-size: clamp(100px, 23vw, 340px);
-  font-weight: 1000;
-  letter-spacing: -12px;
+  letter-spacing: 4px;
   white-space: nowrap;
   color: rgba(255,255,255,.09);
   pointer-events: none;
@@ -256,8 +280,9 @@ nav a:hover {
 }
 
 .hero h1 {
-  font-size: clamp(50px, 7vw, 90px);
-  line-height: 1.02;
+  font-size: clamp(55px, 7vw, 100px);
+  line-height: 1.2;
+  letter-spacing: 2px;
   margin-bottom: 25px;
 }
 
@@ -332,7 +357,9 @@ nav a:hover {
   );
 }
 
-/* SECTIONS */
+/* =========================
+   COMMON SECTIONS
+========================= */
 
 section {
   padding: 100px 8%;
@@ -347,7 +374,9 @@ section {
 }
 
 .section-title {
-  font-size: clamp(32px, 5vw, 48px);
+  font-size: clamp(38px, 5vw, 58px);
+  letter-spacing: 2px;
+  line-height: 1.3;
   margin-bottom: 25px;
 }
 
@@ -359,9 +388,12 @@ section {
   color: var(--muted);
   max-width: 750px;
   line-height: 1.9;
+  font-size: 15px;
 }
 
-/* ABOUT */
+/* =========================
+   ABOUT
+========================= */
 
 .about {
   background: #080808;
@@ -385,7 +417,9 @@ section {
   line-height: 1.9;
 }
 
-/* SKILLS */
+/* =========================
+   SKILLS
+========================= */
 
 .skills-grid,
 .services-grid,
@@ -424,6 +458,8 @@ section {
 .skill-card h3,
 .service-card h3,
 .project-card h3 {
+  font-size: 22px;
+  letter-spacing: 1px;
   margin-bottom: 14px;
 }
 
@@ -435,13 +471,17 @@ section {
   line-height: 1.8;
 }
 
-/* SERVICES */
+/* =========================
+   SERVICES
+========================= */
 
 .services {
   background: #080808;
 }
 
-/* PROJECTS */
+/* =========================
+   PROJECTS
+========================= */
 
 .project-card {
   min-height: 180px;
@@ -455,7 +495,9 @@ section {
   margin-bottom: 18px;
 }
 
-/* FREELANCE */
+/* =========================
+   FREELANCE
+========================= */
 
 .freelance {
   text-align: center;
@@ -471,7 +513,9 @@ section {
   line-height: 1.8;
 }
 
-/* CONTACT */
+/* =========================
+   CONTACT
+========================= */
 
 .contact {
   background: #050505;
@@ -493,7 +537,9 @@ section {
   overflow-wrap: anywhere;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
   padding: 30px 8%;
@@ -503,7 +549,9 @@ footer {
   font-size: 13px;
 }
 
-/* ANIMATIONS */
+/* =========================
+   ANIMATIONS
+========================= */
 
 @keyframes fadeUp {
   from {
@@ -517,7 +565,9 @@ footer {
   }
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width:750px) {
 
@@ -526,7 +576,7 @@ footer {
   }
 
   .logo {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   nav {
@@ -548,7 +598,8 @@ footer {
   }
 
   .hero h1 {
-    font-size: 48px;
+    font-size: clamp(45px, 11vw, 65px);
+    line-height: 1.3;
   }
 
   .hero-content p {
@@ -558,7 +609,7 @@ footer {
 
   .background-name {
     font-size: 24vw;
-    letter-spacing: -5px;
+    letter-spacing: 2px;
     top: 48%;
   }
 
@@ -577,6 +628,10 @@ footer {
   section {
     padding: 75px 7%;
   }
+
+  .section-title {
+    font-size: 40px;
+  }
 }
 
 @media(max-width:380px) {
@@ -589,9 +644,15 @@ footer {
     font-size: 9px;
   }
 
+  .logo {
+    font-size: 21px;
+  }
+
 }
 
-/* REDUCED MOTION */
+/* =========================
+   REDUCED MOTION
+========================= */
 
 @media(prefers-reduced-motion:reduce) {
 
@@ -602,6 +663,7 @@ footer {
   }
 
 }
+
 </style>
 </head>
 
@@ -679,7 +741,7 @@ footer {
   </div>
 
   <img
-    src="./file_000000008474820883ed947f860ef55f.png"
+    src="./assets/images/file_000000008474820883ed947f860ef55f.png"
     class="hero-photo"
     alt="Adnan Mustafa"
   >
@@ -963,39 +1025,24 @@ footer {
 
   }
 
-  // Autoplay video silently
-
   video.muted = true;
 
   const playPromise = video.play();
 
   if (playPromise !== undefined) {
-
     playPromise.catch(() => {
       finishIntro();
     });
-
   }
 
-  // When video ends
-
   video.addEventListener("ended", finishIntro);
-
-  // If video fails
-
   video.addEventListener("error", finishIntro);
 
-  // If video cannot load
-
   video.addEventListener("stalled", () => {
-
     if (video.readyState === 0) {
       finishIntro();
     }
-
   });
-
-  // If video never starts loading
 
   video.addEventListener("abort", finishIntro);
 
