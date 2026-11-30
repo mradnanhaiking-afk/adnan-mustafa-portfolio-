@@ -473,16 +473,62 @@ footer span { color: var(--red); }
 </footer>
 
 <script>
+const SUPABASE_URL = "https://acufurxrrqhhksfmpial.supabase.co";
+const SUPABASE_KEY = "sb_publishable_NwEvbxbJi3dxnatX5u1M5w_B6EWmEY7";
+
 function toggleMenu() {
   document.getElementById('navigation').classList.toggle('show');
 }
 
-document.getElementById('contactForm').addEventListener('submit', function(e) {
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  document.getElementById('formNote').textContent =
-    'Design ready. Database connection is not enabled yet.';
+
+  const form = this;
+  const button = form.querySelector('.submit-btn');
+  const note = document.getElementById('formNote');
+
+  const data = {
+    name: form.elements.namedItem('name').value.trim(),
+    email: form.elements.namedItem('email').value.trim(),
+    phone: form.elements.namedItem('phone').value.trim(),
+    subject: form.elements.namedItem('subject').value,
+    message: form.elements.namedItem('message').value.trim()
+  };
+
+  button.disabled = true;
+  button.textContent = 'SENDING...';
+  note.textContent = 'Please wait...';
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    note.textContent = 'Message sent successfully!';
+    note.style.color = '#35d07f';
+    form.reset();
+
+  } catch (error) {
+    console.error('Supabase error:', error);
+    note.textContent = 'Message could not be sent. Please try again.';
+    note.style.color = '#ff2638';
+
+  } finally {
+    button.disabled = false;
+    button.textContent = 'SEND MESSAGE ↗';
+  }
 });
 </script>
-
 </body>
 </html>
