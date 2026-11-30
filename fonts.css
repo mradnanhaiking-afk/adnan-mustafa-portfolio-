@@ -1,0 +1,68 @@
+/* =================================
+   ADNAN MUSTAFA — GLOBAL TYPOGRAPHY
+================================= */
+
+@font-face {
+  font-family: "Blanka";
+  src: url("./Blanka.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --heading-font: "Blanka", sans-serif;
+  --body-font: "Space Grotesk", sans-serif;
+}
+
+/* Normal text */
+body {
+  font-family: var(--body-font);
+}
+
+/* Every heading */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title,
+.logo,
+.background-name,
+.page-title,
+.hero-title,
+.heading {
+  font-family: var(--heading-font) !important;
+  font-weight: 400 !important;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+/* Professional heading spacing */
+h1 {
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  letter-spacing: 0.045em;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: 0.035em;
+}
+
+/* Keep paragraphs readable */
+p,
+span,
+a,
+button,
+input,
+textarea,
+select,
+label {
+  font-family: var(--body-font);
+}
