@@ -1,1 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
 
+<title>Skills | Adnan Mustafa</title>
+<meta name="description" content="Explore the creative, technical and digital skills of Adnan Mustafa.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+@font-face {
+  font-family: "Blanka";
+  src: url("./Blanka.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  --red: #ff2525;
+  --dark: #050505;
+  --muted: #999;
+  --heading: "Blanka", sans-serif;
+  --subheading: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: #fff;
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, .logo {
+  font-family: var(--heading);
+  font-weight: normal;
+}
+
+h3, h4 {
+  font-family: var(--subheading);
+}
+
+::selection {
+  background: var(--red);
+  color: white;
+}
+
+/* NAVBAR */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  background: rgba(5,5,5,.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,.055);
+}
+
+.logo {
+  font-size: 27px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+nav a {
+  position: relative;
+  color: #aaa;
+  font-family: var(--subheading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  padding: 10px 0;
+  transition: .3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  box-shadow: 0 0 12px var(--red);
+  transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #fff;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+.menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,37,37,.4);
+  background: rgba(255,37,37,.08);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* BACKGROUND */
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 30%,rgba(110,0,0,.16),transparent 38%),
+    radial-gradient(ellipse at 85% 65%,rgba(100,0,0,.12),transparent 35%),
+    #050505;
+}
+
+.glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #8d0000;
+  filter: blur(130px);
+  opacity: .12;
+  z-index: -1;
+  pointer-events: none;
+  animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+  top: 15%;
+  left: -150px;
+}
+
+.glow-two {
+  right: -150px;
+  bottom: 5%;
+  animation-delay: -5s;
+}
+
+@keyframes glowMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(70px,-50px); }
+}
+
+/* HERO */
+
+.page-hero {
+  position: relative;
+  min-height: 570px;
+  padding: 190px 8% 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.hero-watermark {
+  position: absolute;
+  top: 48%;
+  right: -5%;
+  transform: translateY(-50%);
+  font-family: var(--heading);
+  font-size: clamp(100px,20vw,300px);
+  white-space: nowrap;
+  color: rgba(255,255,255,.025);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1s both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--red);
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--red);
+}
+
+.page-hero h1 {
+  font-size: clamp(55px,9vw,115px);
+  line-height: 1.05;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.page-hero h1 span {
+  color: var(--red);
+}
+
+.page-hero p {
+  max-width: 620px;
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 55px;
+  max-width: 600px;
+  color: #666;
+  font-family: var(--subheading);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hero-bottom strong {
+  color: var(--red);
+}
+
+/* COMMON SECTIONS */
+
+section {
+  padding: 105px 8%;
+}
+
+.section-label {
+  color: var(--red);
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 17px;
+}
+
+.section-title {
+  font-size: clamp(36px,5vw,58px);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.section-title span {
+  color: var(--red);
+}
+
+.section-description {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* SKILL CATEGORIES */
+
+.skills-section {
+  background: linear-gradient(180deg,#080808,#050505);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+  margin-top: 55px;
+}
+
+.skill-panel {
+  padding: 35px;
+  border: 1px solid #292020;
+  background: linear-gradient(145deg,#151010,#090909 70%);
+  transition: .4s;
+}
+
+.skill-panel:hover {
+  border-color: rgba(255,37,37,.55);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(100,0,0,.13);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 35px;
+}
+
+.panel-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,37,37,.08);
+  border: 1px solid rgba(255,37,37,.35);
+  color: var(--red);
+  font-size: 21px;
+}
+
+.panel-heading h3 {
+  font-size: 21px;
+}
+
+.panel-heading p {
+  color: #777;
+  font-size: 10px;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.skill-item {
+  margin-bottom: 26px;
+}
+
+.skill-item:last-child {
+  margin-bottom: 0;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 11px;
+  font-family: var(--subheading);
+  font-size: 12px;
+}
+
+.skill-info span:last-child {
+  color: var(--red);
+  font-size: 11px;
+}
+
+.skill-track {
+  height: 5px;
+  background: #292323;
+  overflow: hidden;
+}
+
+.skill-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg,#8c0000,var(--red));
+  box-shadow: 0 0 12px rgba(255,0,0,.5);
+  transition: width 1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.skill-fill.animate {
+  width: var(--level);
+}
+
+/* TOOLBOX */
+
+.toolbox-section {
+  background: #080808;
+  border-top: 1px solid #1c1515;
+  border-bottom: 1px solid #1c1515;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin-top: 50px;
+}
+
+.tool-card {
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  padding: 20px;
+  background: #101010;
+  border: 1px solid #282020;
+  text-align: center;
+  transition: .35s;
+}
+
+.tool-card:hover {
+  background: #170b0b;
+  border-color: var(--red);
+  transform: translateY(-6px);
+}
+
+.tool-symbol {
+  font-family: var(--subheading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.tool-card h4 {
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+/* STRENGTHS */
+
+.strengths-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.strength-card {
+  padding: 28px;
+  background: linear-gradient(145deg,#160b0b,#090909);
+  border: 1px solid #302020;
+  transition: .3s;
+}
+
+.strength-card:hover {
+  border-color: var(--red);
+  transform: translateY(-5px);
+}
+
+.strength-number {
+  font-family: var(--subheading);
+  font-size: 12px;
+  color: var(--red);
+  margin-bottom: 22px;
+}
+
+.strength-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.strength-card p {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center,rgba(130,0,0,.3),transparent 65%),
+    #080808;
+  border-top: 1px solid #2a1010;
+}
+
+.cta h2 {
+  font-size: clamp(38px,6vw,70px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.cta h2 span {
+  color: var(--red);
+}
+
+.cta p {
+  color: #aaa;
+  max-width: 570px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.cta-button {
+  display: inline-flex;
+  margin-top: 32px;
+  padding: 15px 28px;
+  border: 1px solid var(--red);
+  color: white;
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.cta-button:hover {
+  background: var(--red);
+  box-shadow: 0 0 30px rgba(255,0,0,.3);
+  transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #666;
+  font-size: 11px;
+  border-top: 1px solid #222;
+}
+
+footer span {
+  color: var(--red);
+  font-family: var(--subheading);
+  letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  nav {
+    gap: 17px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+
+@media(max-width:850px) {
+  header {
+    padding: 15px 6%;
+  }
+
+  .menu-btn {
+    display: grid;
+    place-items: center;
+  }
+
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 15px 7% 25px;
+    background: rgba(5,5,5,.98);
+    border-bottom: 1px solid rgba(255,37,37,.25);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: .3s ease;
+  }
+
+  nav.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  nav a {
+    padding: 12px 5px;
+    font-size: 13px;
+  }
+
+  .page-hero {
+    min-height: 530px;
+    padding: 160px 7% 75px;
+  }
+
+  .hero-watermark {
+    top: 35%;
+    font-size: 25vw;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(48px,12vw,85px);
+  }
+
+  section {
+    padding: 80px 7%;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strengths-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media(max-width:520px) {
+  .logo {
+    font-size: 23px;
+  }
+
+  .page-hero {
+    min-height: 500px;
+  }
+
+  .page-hero p {
+    font-size: 13px;
+  }
+
+  .hero-bottom {
+    font-size: 9px;
+    margin-top: 35px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .skill-panel {
+    padding: 25px 20px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .strengths-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-background"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+<!-- NAVBAR -->
+
+<header>
+  <a href="index.html" class="logo">ADNAN.</a>
+
+  <nav id="main-navigation">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="skills.html" class="active">SKILLS</a>
+    <a href="services.html">SERVICES</a>
+    <a href="work.html">WORK</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+
+  <button
+    class="menu-btn"
+    id="menu-toggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    type="button"
+  >☰</button>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="page-hero">
+
+  <div class="hero-watermark">SKILLS</div>
+
+  <div class="hero-content">
+
+    <div class="eyebrow">MY CAPABILITIES</div>
+
+    <h1>
+      SKILLS &<br>
+      <span>EXPERTISE.</span>
+    </h1>
+
+    <p>
+      A growing combination of creative thinking,
+      digital tools and technical knowledge.
+      Always learning, experimenting and building.
+    </p>
+
+    <div class="hero-bottom">
+      <span><strong>04</strong> SKILL CATEGORIES</span>
+      <span>CREATIVE / TECHNICAL / DIGITAL</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SKILL BARS -->
+
+<section class="skills-section">
+
+  <div class="section-label reveal">MY EXPERTISE</div>
+
+  <h2 class="section-title reveal">
+    Skills That <span>Build Ideas.</span>
+  </h2>
+
+  <p class="section-description reveal">
+    My current creative and technical learning areas.
+    These are self-assessed indicators, not formal certifications.
+  </p>
+
+  <div class="skills-grid">
+
+    <!-- DESIGN -->
+
+    <div class="skill-panel reveal">
+
+      <div class="panel-heading">
+        <div class="panel-icon">✳</div>
+        <div>
+          <h3>Graphic Design</h3>
+          <p>VISUAL COMMUNICATION</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Creative Design</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:75%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Poster & Thumbnail Design</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:75%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Visual Composition</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:70%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VIDEO -->
+
+    <div class="skill-panel reveal">
+
+      <div class="panel-heading">
+        <div class="panel-icon">▶</div>
+        <div>
+          <h3>Video Editing</h3>
+          <p>VIDEO & MOTION</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Video Editing</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:75%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Motion Graphics</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:65%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Storytelling & Captions</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:75%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- WEB DEVELOPMENT -->
+
+    <div class="skill-panel reveal">
+
+      <div class="panel-heading">
+        <div class="panel-icon">⌘</div>
+        <div>
+          <h3>Web Development</h3>
+          <p>FRONTEND TECHNOLOGY</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>HTML5</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:75%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>CSS3</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:65%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>JavaScript</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:40%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DIGITAL -->
+
+    <div class="skill-panel reveal">
+
+      <div class="panel-heading">
+        <div class="panel-icon">◈</div>
+        <div>
+          <h3>Digital Skills</h3>
+          <p>ONLINE & CREATIVE STRATEGY</p>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Digital Marketing</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:55%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>Content Strategy</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:60%"></div>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-info">
+          <span>AI Tools & Workflows</span>
+          <span>Learning</span>
+        </div>
+        <div class="skill-track">
+          <div class="skill-fill" style="--level:65%"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TOOLBOX -->
+
+<section class="toolbox-section">
+
+  <div class="section-label reveal">MY DIGITAL TOOLBOX</div>
+
+  <h2 class="section-title reveal">
+    Tools I <span>Explore.</span>
+  </h2>
+
+  <p class="section-description reveal">
+    Software and technologies I use or explore
+    in my creative and development workflow.
+  </p>
+
+  <div class="tools-grid">
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">Ps</div>
+      <h4>Photoshop</h4>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">Pr</div>
+      <h4>Premiere Pro</h4>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">Ae</div>
+      <h4>After Effects</h4>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">F</div>
+      <h4>Figma</h4>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">VS</div>
+      <h4>VS Code</h4>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">GH</div>
+      <h4>GitHub</h4>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">AI</div>
+      <h4>AI Tools</h4>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-symbol">DR</div>
+      <h4>DaVinci Resolve</h4>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- STRENGTHS -->
+
+<section>
+
+  <div class="section-label reveal">BEYOND SOFTWARE</div>
+
+  <h2 class="section-title reveal">
+    My Creative <span>Mindset.</span>
+  </h2>
+
+  <p class="section-description reveal">
+    Skills are not only about tools. The way you
+    approach problems matters just as much.
+  </p>
+
+  <div class="strengths-grid">
+
+    <div class="strength-card reveal">
+      <div class="strength-number">01 / THINK</div>
+      <h3>Creative Thinking</h3>
+      <p>
+        Exploring different perspectives and turning
+        ideas into creative concepts.
+      </p>
+    </div>
+
+    <div class="strength-card reveal">
+      <div class="strength-number">02 / LEARN</div>
+      <h3>Curiosity</h3>
+      <p>
+        Exploring new technologies, tools and
+        ways to improve my knowledge.
+      </p>
+    </div>
+
+    <div class="strength-card reveal">
+      <div class="strength-number">03 / BUILD</div>
+      <h3>Problem Solving</h3>
+      <p>
+        Breaking complex ideas into smaller,
+        practical steps.
+      </p>
+    </div>
+
+    <div class="strength-card reveal">
+      <div class="strength-number">04 / CREATE</div>
+      <h3>Visual Thinking</h3>
+      <p>
+        Understanding layouts, visual hierarchy
+        and how people experience design.
+      </p>
+    </div>
+
+    <div class="strength-card reveal">
+      <div class="strength-number">05 / ADAPT</div>
+      <h3>Adaptability</h3>
+      <p>
+        Learning new workflows and adapting
+        to changing creative requirements.
+      </p>
+    </div>
+
+    <div class="strength-card reveal">
+      <div class="strength-number">06 / GROW</div>
+      <h3>Continuous Learning</h3>
+      <p>
+        Improving through practice,
+        experimentation and feedback.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <div class="section-label reveal">LET'S CONNECT</div>
+
+  <h2 class="reveal">
+    Ideas Need<br>
+    <span>Execution.</span>
+  </h2>
+
+  <p class="reveal">
+    Have an idea or a creative project?
+    Let's connect and turn that idea into something real.
+  </p>
+
+  <a href="contact.html" class="cta-button reveal">
+    GET IN TOUCH ↗
+  </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>© 2026 Adnan Mustafa. All rights reserved.</p>
+  <span>CREATIVE MIND / DIGITAL WORLD</span>
+</footer>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menu-toggle");
+const navigation = document.getElementById("main-navigation");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("show");
+
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("show");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    navigation.classList.remove("show");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+/* SCROLL REVEAL + SKILL BARS */
+
+const revealElements = document.querySelectorAll(".reveal");
+const skillFills = document.querySelectorAll(".skill-fill");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        entry.target.querySelectorAll(".skill-fill").forEach(bar => {
+          bar.classList.add("animate");
+        });
+
+        if (entry.target.classList.contains("skill-panel")) {
+          entry.target.querySelectorAll(".skill-fill").forEach(bar => {
+            bar.classList.add("animate");
+          });
+        }
+
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => observer.observe(element));
+
+} else {
+
+  revealElements.forEach(element => element.classList.add("visible"));
+  skillFills.forEach(bar => bar.classList.add("animate"));
+
+}
+
+</script>
+
+</body>
+</html>
