@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Admin | Adnan Mustafa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+@font-face {
+  font-family: Blanka;
+  src: url("./Blanka.otf") format("opentype");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #070707;
+  color: white;
+  font-family: "Space Grotesk", sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: Blanka, sans-serif;
+  font-weight: normal;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:root {
+  --red: #ff2525;
+  --panel: #111;
+  --border: #292020;
+  --muted: #999;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN */
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at center, #260707, transparent 65%),
+    #070707;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background: #101010;
+  border: 1px solid var(--border);
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 20px 80px #000;
+}
+
+.logo {
+  color: var(--red);
+  font-family: Blanka, sans-serif;
+  font-size: 34px;
+  margin-bottom: 30px;
+}
+
+.login-box h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: #bbb;
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px;
+  background: #080808;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: white;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--red);
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: var(--red);
+  color: white;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: #d90000;
+  box-shadow: 0 0 25px #ff252544;
+}
+
+.message {
+  color: #ff7777;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  min-height: 100vh;
+}
+
+.topbar {
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: #0c0c0c;
+}
+
+.topbar .logo {
+  margin: 0;
+  font-size: 27px;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--red);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 5px;
+}
+
+.logout-btn:hover {
+  background: var(--red);
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 40px 5%;
+}
+
+.welcome {
+  margin-bottom: 35px;
+}
+
+.welcome h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 35px;
+  margin-top: 12px;
+  color: var(--red);
+}
+
+/* ENQUIRIES */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 26px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
+  background: #111;
+  color: white;
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 12px;
+  outline: none;
+}
+
+.controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+.controls select {
+  max-width: 160px;
+}
+
+.enquiry-list {
+  display: grid;
+  gap: 14px;
+}
+
+.enquiry {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.enquiry-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.enquiry h3 {
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.enquiry small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.enquiry-info {
+  display: grid;
+  gap: 8px;
+  color: #bbb;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.enquiry-message {
+  color: #ddd;
+  background: #080808;
+  padding: 15px;
+  border-radius: 5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.status {
+  background: #292020;
+  color: #ff7777;
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 11px;
+  height: fit-content;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.actions select {
+  background: #080808;
+  border: 1px solid #444;
+  color: white;
+  padding: 9px;
+  border-radius: 5px;
+}
+
+.delete-btn {
+  background: transparent;
+  border: 1px solid #852020;
+  color: #ff7777;
+  padding: 9px 13px;
+  border-radius: 5px;
+}
+
+.empty {
+  text-align: center;
+  padding: 50px 20px;
+  background: #101010;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+}
+
+.loading {
+  color: var(--muted);
+  padding: 25px 0;
+}
+
+@media(max-width:650px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls select {
+    max-width: none;
+  }
+
+  .welcome h1 {
+    font-size: 29px;
+  }
+
+  .enquiry-top {
+    flex-direction: column;
+  }
+
+  .login-box {
+    padding: 30px 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+
+    <div class="logo">ADNAN.</div>
+
+    <h1>Admin Access</h1>
+    <p class="subtitle">Private dashboard. Authorized access only.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Admin email"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button class="primary-btn" id="loginBtn" type="submit">
+        SECURE LOGIN
+      </button>
+
+      <p class="message" id="loginMessage"></p>
+    </form>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard hidden" id="dashboard">
+
+  <header class="topbar">
+    <div class="logo">ADNAN.</div>
+    <button class="logout-btn" id="logoutBtn">LOGOUT</button>
+  </header>
+
+  <main class="container">
+
+    <div class="welcome">
+      <h1>Admin Dashboard</h1>
+      <p>Private enquiry management system.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <p>Total Enquiries</p>
+        <h2 id="totalCount">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>New Enquiries</p>
+        <h2 id="newCount">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Replied</p>
+        <h2 id="repliedCount">0</h2>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h2>Enquiries</h2>
+      <button class="logout-btn" id="refreshBtn">REFRESH</button>
+    </div>
+
+    <div class="controls">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search name, email or subject..."
+      >
+
+      <select id="filterStatus">
+        <option value="All">All enquiries</option>
+        <option value="New">New</option>
+        <option value="Read">Read</option>
+        <option value="Replied">Replied</option>
+      </select>
+    </div>
+
+    <div id="loading" class="loading">Loading enquiries...</div>
+    <div id="enquiryList" class="enquiry-list"></div>
+
+  </main>
+</div>
+
+<script>
+/* ==================================
+   SUPABASE CONFIGURATION
+================================== */
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+/* ==================================
+   ELEMENTS
+================================== */
+
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginBtn = document.getElementById("loginBtn");
+const enquiryList = document.getElementById("enquiryList");
+const loading = document.getElementById("loading");
+
+let enquiries = [];
+
+/* ==================================
+   LOGIN
+================================== */
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  loginMessage.textContent = "";
+  loginBtn.disabled = true;
+  loginBtn.textContent = "AUTHENTICATING...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  loginBtn.disabled = false;
+  loginBtn.textContent = "SECURE LOGIN";
+
+  if (error) {
+    loginMessage.textContent = "Login failed. Check your credentials.";
+    return;
+  }
+
+  await checkSession();
+});
+
+/* ==================================
+   SESSION CHECK
+================================== */
+
+async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    showLogin();
+    return;
+  }
+
+  showDashboard();
+  await loadEnquiries();
+}
+
+function showLogin() {
+  loginScreen.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+}
+
+function showDashboard() {
+  loginScreen.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+}
+
+/* ==================================
+   LOAD ENQUIRIES
+================================== */
+
+async function loadEnquiries() {
+  loading.classList.remove("hidden");
+  enquiryList.innerHTML = "";
+
+  const { data, error } = await db
+    .from("enquiries")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  loading.classList.add("hidden");
+
+  if (error) {
+    enquiryList.innerHTML =
+      '<div class="empty">Could not load enquiries. Check database permissions.</div>';
+    return;
+  }
+
+  enquiries = data || [];
+
+  updateStats();
+  renderEnquiries();
+}
+
+/* ==================================
+   STATS
+================================== */
+
+function updateStats() {
+  document.getElementById("totalCount").textContent = enquiries.length;
+
+  document.getElementById("newCount").textContent =
+    enquiries.filter(x => x.status === "New").length;
+
+  document.getElementById("repliedCount").textContent =
+    enquiries.filter(x => x.status === "Replied").length;
+}
+
+/* ==================================
+   RENDER ENQUIRIES
+================================== */
+
+function renderEnquiries() {
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const filter = document.getElementById("filterStatus").value;
+
+  const filtered = enquiries.filter(item => {
+    const searchable = [
+      item.name,
+      item.email,
+      item.subject,
+      item.phone
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(search) &&
+      (filter === "All" || item.status === filter);
+  });
+
+  if (!filtered.length) {
+    enquiryList.innerHTML =
+      '<div class="empty">No enquiries found.</div>';
+    return;
+  }
+
+  enquiryList.innerHTML = "";
+
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "enquiry";
+
+    const top = document.createElement("div");
+    top.className = "enquiry-top";
+
+    const person = document.createElement("div");
+
+    const name = document.createElement("h3");
+    name.textContent = item.name || "Unnamed visitor";
+
+    const date = document.createElement("small");
+    date.textContent = item.created_at
+      ? new Date(item.created_at).toLocaleString()
+      : "";
+
+    person.append(name, date);
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = item.status || "New";
+
+    top.append(person, status);
+
+    const info = document.createElement("div");
+    info.className = "enquiry-info";
+
+    [
+      "Email: " + (item.email || "Not provided"),
+      "Phone: " + (item.phone || "Not provided"),
+      "Subject: " + (item.subject || "No subject")
+    ].forEach(value => {
+      const p = document.createElement("p");
+      p.textContent = value;
+      info.appendChild(p);
+    });
+
+    const message = document.createElement("div");
+    message.className = "enquiry-message";
+    message.textContent = item.message || "";
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const select = document.createElement("select");
+
+    ["New", "Read", "Replied"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+
+    select.value = item.status || "New";
+    select.addEventListener("change", () => {
+      updateStatus(item.id, select.value);
+    });
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-btn";
+    deleteBtn.textContent = "DELETE";
+
+    deleteBtn.addEventListener("click", () => {
+      deleteEnquiry(item.id);
+    });
+
+    actions.append(select, deleteBtn);
+
+    card.append(top, info, message, actions);
+    enquiryList.appendChild(card);
+  });
+}
+
+/* ==================================
+   UPDATE STATUS
+================================== */
+
+async function updateStatus(id, status) {
+  const { error } = await db
+    .from("enquiries")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    alert("Status update failed.");
+    return;
+  }
+
+  await loadEnquiries();
+}
+
+/* ==================================
+   DELETE
+================================== */
+
+async function deleteEnquiry(id) {
+  if (!confirm("Delete this enquiry permanently?")) return;
+
+  const { error } = await db
+    .from("enquiries")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Delete failed.");
+    return;
+  }
+
+  await loadEnquiries();
+}
+
+/* ==================================
+   SEARCH & FILTER
+================================== */
+
+document.getElementById("searchInput")
+  .addEventListener("input", renderEnquiries);
+
+document.getElementById("filterStatus")
+  .addEventListener("change", renderEnquiries);
+
+document.getElementById("refreshBtn")
+  .addEventListener("click", loadEnquiries);
+
+/* ==================================
+   LOGOUT
+================================== */
+
+document.getElementById("logoutBtn")
+  .addEventListener("click", async () => {
+    await db.auth.signOut();
+    showLogin();
+  });
+
+/* ==================================
+   AUTH STATE
+================================== */
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    showLogin();
+  }
+});
+
+checkSession();
+</script>
+
+</body>
+</html>
