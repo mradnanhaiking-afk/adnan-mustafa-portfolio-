@@ -1138,7 +1138,7 @@ footer {
 }
 
 /* ==================================
-ASSISTANT — ADNAN'S AI
+   ASSISTANT — ADNAN'S AI
 ================================== */
 
 .assistant-launcher {
@@ -1667,7 +1667,6 @@ ASSISTANT — ADNAN'S AI
   </div>
 
 </section>
-
 <!-- SKILLS PREVIEW -->
 
 <section id="skills">
@@ -2002,38 +2001,56 @@ ASSISTANT — ADNAN'S AI
 
 <script>
 
-/* MOBILE NAVIGATION */
+/* ==================================
+   MOBILE NAVIGATION
+================================== */
 
-const menuToggle = document.getElementById("menu-toggle");
-const navigation = document.getElementById("main-navigation");
+(() => {
 
-if (menuToggle && navigation) {
+  const menuToggle = document.getElementById("menu-toggle");
+  const navigation = document.getElementById("main-navigation");
+
+  if (!menuToggle || !navigation) return;
 
   menuToggle.addEventListener("click", () => {
+
     const isOpen = navigation.classList.toggle("show");
 
     menuToggle.textContent = isOpen ? "✕" : "☰";
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+
   });
 
   navigation.querySelectorAll("a").forEach(link => {
+
     link.addEventListener("click", () => {
+
       navigation.classList.remove("show");
       menuToggle.textContent = "☰";
       menuToggle.setAttribute("aria-expanded", "false");
+
     });
+
   });
 
   document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
+
       navigation.classList.remove("show");
       menuToggle.textContent = "☰";
       menuToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-}
 
-/* CINEMATIC INTRO */
+    }
+
+  });
+
+})();
+
+
+/* ==================================
+   CINEMATIC INTRO
+================================== */
 
 (() => {
 
@@ -2044,15 +2061,20 @@ if (menuToggle && navigation) {
     document.documentElement.classList.contains("intro-first-visit");
 
   if (!shouldPlayIntro) {
+
     if (video) video.pause();
     if (intro) intro.remove();
+
     document.body.classList.remove("intro-active");
     return;
+
   }
 
   if (!intro || !video) {
+
     document.documentElement.classList.remove("intro-first-visit");
     return;
+
   }
 
   document.body.classList.add("intro-active");
@@ -2061,12 +2083,15 @@ if (menuToggle && navigation) {
   let fallback;
 
   function finishIntro() {
+
     if (finished) return;
+
     finished = true;
 
     clearTimeout(fallback);
 
     intro.classList.add("is-leaving");
+
     document.documentElement.classList.remove("intro-first-visit");
     document.body.classList.remove("intro-active");
 
@@ -2075,6 +2100,7 @@ if (menuToggle && navigation) {
     setTimeout(() => {
       intro.remove();
     }, 1300);
+
   }
 
   video.muted = true;
@@ -2091,21 +2117,31 @@ if (menuToggle && navigation) {
 
 })();
 
+
 /* ==================================
-   ASSISTANT CHAT FUNCTIONALITY
-   FIXED INITIALIZATION
+   ADNAN'S AI — CHAT SYSTEM
+   GITHUB PAGES + VERCEL
 ================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
+
+  "use strict";
+
+  const API_URL =
+    "https://adnan-mustafa-portfolio.vercel.app/api/chat";
 
   const launcher = document.getElementById("assistant-launcher");
   const panel = document.getElementById("assistant-window");
   const closeButton = document.getElementById("assistant-close");
+
   const form = document.getElementById("assistant-form");
   const input = document.getElementById("assistant-input");
   const sendButton = document.getElementById("assistant-send");
+
   const messages = document.getElementById("assistant-messages");
   const welcome = document.getElementById("assistant-welcome");
+
+  /* CHECK HTML ELEMENTS */
 
   if (
     !launcher ||
@@ -2116,52 +2152,84 @@ document.addEventListener("DOMContentLoaded", () => {
     !sendButton ||
     !messages
   ) {
-    console.error("Assistant initialization failed: HTML elements missing.");
+
+    console.error(
+      "ADNAN AI: Initialization failed. Required HTML elements are missing."
+    );
+
     return;
+
   }
 
   let history = [];
   let isSending = false;
 
+  console.log("ADNAN AI INITIALIZED SUCCESSFULLY");
+  console.log("ADNAN AI API:", API_URL);
+
+
   /* OPEN ASSISTANT */
 
   function openAssistant() {
+
     panel.classList.add("open");
+
     panel.setAttribute("aria-hidden", "false");
     launcher.setAttribute("aria-expanded", "true");
 
-    setTimeout(() => input.focus(), 250);
+    setTimeout(() => {
+      input.focus();
+    }, 250);
+
   }
+
 
   /* CLOSE ASSISTANT */
 
   function closeAssistant() {
+
     panel.classList.remove("open");
+
     panel.setAttribute("aria-hidden", "true");
     launcher.setAttribute("aria-expanded", "false");
+
   }
 
+
+  /* TOGGLE ASSISTANT */
+
   launcher.addEventListener("click", () => {
+
     if (panel.classList.contains("open")) {
       closeAssistant();
     } else {
       openAssistant();
     }
+
   });
 
   closeButton.addEventListener("click", closeAssistant);
 
+
+  /* ESCAPE KEY */
+
   document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
       closeAssistant();
     }
+
   });
 
-  /* SCROLL */
+
+  /* SCROLL TO BOTTOM */
 
   function scrollToBottom() {
+
     messages.scrollTop = messages.scrollHeight;
+
   }
+
 
   /* ADD MESSAGE */
 
@@ -2172,13 +2240,17 @@ document.addEventListener("DOMContentLoaded", () => {
     message.className =
       `assistant-message ${sender} ${extraClass}`.trim();
 
+    // Use textContent to prevent HTML injection.
     message.textContent = text;
 
     messages.appendChild(message);
+
     scrollToBottom();
 
     return message;
+
   }
+
 
   /* TYPING INDICATOR */
 
@@ -2190,16 +2262,28 @@ document.addEventListener("DOMContentLoaded", () => {
     typing.id = "assistant-typing";
 
     for (let i = 0; i < 3; i++) {
-      typing.appendChild(document.createElement("span"));
+
+      typing.appendChild(
+        document.createElement("span")
+      );
+
     }
 
     messages.appendChild(typing);
+
     scrollToBottom();
+
   }
 
+
+  /* REMOVE TYPING INDICATOR */
+
   function hideTyping() {
+
     document.getElementById("assistant-typing")?.remove();
+
   }
+
 
   /* SEND MESSAGE */
 
@@ -2214,103 +2298,171 @@ document.addEventListener("DOMContentLoaded", () => {
     addMessage(cleanMessage, "user");
 
     input.value = "";
+
     isSending = true;
     sendButton.disabled = true;
 
     showTyping();
 
+    console.log("ADNAN AI: Sending request to:", API_URL);
+
     try {
 
-      const response = await fetch("https://adnan-mustafa-portfolio.vercel.app/api/chat", {
+      const response = await fetch(API_URL, {
+
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
+
         body: JSON.stringify({
+
           message: cleanMessage,
+
           history: history.slice(-12)
+
         })
+
       });
+
+      console.log(
+        "ADNAN AI: HTTP status:",
+        response.status
+      );
 
       let data;
 
       try {
+
         data = await response.json();
-      } catch {
-        throw new Error("Server returned an invalid response.");
+
+      } catch (parseError) {
+
+        throw new Error(
+          "Server returned an invalid JSON response."
+        );
+
       }
 
       if (!response.ok) {
+
         throw new Error(
-          data.error || "Assistant is temporarily unavailable."
+          data.error || `Server error: ${response.status}`
         );
+
       }
 
       if (
         typeof data.reply !== "string" ||
         !data.reply.trim()
       ) {
-        throw new Error("No response received. Please try again.");
+
+        throw new Error(
+          "The AI server returned an empty response."
+        );
+
       }
 
       const reply = data.reply.trim();
 
+      /* SAVE CONVERSATION HISTORY */
+
       history.push(
-        { role: "user", text: cleanMessage },
-        { role: "model", text: reply }
+        {
+          role: "user",
+          text: cleanMessage
+        },
+        {
+          role: "model",
+          text: reply
+        }
       );
 
+      // Keep the latest 12 history messages.
       history = history.slice(-12);
 
       hideTyping();
+
       addMessage(reply, "bot");
+
+      console.log("ADNAN AI: Response received successfully.");
 
     } catch (error) {
 
       hideTyping();
 
+      console.error("ADNAN AI REQUEST FAILED:", error);
+
+      let errorMessage =
+        error.message || "Something went wrong.";
+
+      if (error instanceof TypeError) {
+
+        errorMessage =
+          "Network/CORS error. Could not connect to the AI server. Check the browser console and Network tab.";
+
+      }
+
       addMessage(
-        error.message || "Something went wrong. Please try again.",
+        errorMessage,
         "bot",
         "error"
       );
 
-      console.error("Assistant error:", error);
-
     } finally {
 
       isSending = false;
+
       sendButton.disabled = false;
 
       if (panel.classList.contains("open")) {
         input.focus();
       }
+
     }
+
   }
+
 
   /* FORM SUBMISSION */
 
   form.addEventListener("submit", event => {
+
     event.preventDefault();
-    sendMessage(input.value);
+
+    if (isSending) return;
+
+    const message = input.value;
+
+    sendMessage(message);
+
   });
+
 
   /* SUGGESTION BUTTONS */
 
   messages.addEventListener("click", event => {
 
-    const suggestion = event.target.closest("[data-prompt]");
+    const suggestion =
+      event.target.closest("[data-prompt]");
 
     if (!suggestion) return;
 
+    if (isSending) return;
+
     openAssistant();
+
     sendMessage(suggestion.dataset.prompt);
 
   });
 
-  console.log("ASSISTANT INITIALIZED SUCCESSFULLY");
 
-});
+  /* INITIALIZATION COMPLETE */
+
+  console.log("ADNAN AI: Event listeners attached.");
+
+})();
 
 </script>
 
