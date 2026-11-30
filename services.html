@@ -1,1 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
 
+<title>Services | Adnan Mustafa</title>
+<meta name="description" content="Explore creative and digital services by Adnan Mustafa, including web design, graphic design, video editing and digital branding.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+@font-face {
+  font-family: "Blanka";
+  src: url("./Blanka.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  --red: #ff2525;
+  --dark: #050505;
+  --muted: #999;
+  --heading: "Blanka", sans-serif;
+  --subheading: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: #fff;
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, .logo {
+  font-family: var(--heading);
+  font-weight: normal;
+}
+
+h3, h4 {
+  font-family: var(--subheading);
+}
+
+::selection {
+  background: var(--red);
+  color: white;
+}
+
+/* NAVIGATION */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  background: rgba(5,5,5,.78);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,.055);
+}
+
+.logo {
+  font-size: 27px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+nav a {
+  position: relative;
+  color: #aaa;
+  font-family: var(--subheading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  padding: 10px 0;
+  transition: .3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  box-shadow: 0 0 12px var(--red);
+  transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #fff;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+.menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,37,37,.4);
+  background: rgba(255,37,37,.08);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* BACKGROUND EFFECTS */
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(110,0,0,.16), transparent 38%),
+    radial-gradient(ellipse at 85% 65%, rgba(100,0,0,.12), transparent 35%),
+    #050505;
+}
+
+.glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #8d0000;
+  filter: blur(130px);
+  opacity: .12;
+  z-index: -1;
+  pointer-events: none;
+  animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+  top: 15%;
+  left: -150px;
+}
+
+.glow-two {
+  right: -150px;
+  bottom: 5%;
+  animation-delay: -5s;
+}
+
+@keyframes glowMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(70px,-50px); }
+}
+
+/* PAGE HERO */
+
+.page-hero {
+  position: relative;
+  min-height: 570px;
+  padding: 190px 8% 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.hero-watermark {
+  position: absolute;
+  top: 48%;
+  right: -5%;
+  transform: translateY(-50%);
+  font-family: var(--heading);
+  font-size: clamp(100px,20vw,300px);
+  white-space: nowrap;
+  color: rgba(255,255,255,.025);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1s both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--red);
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 35px;
+  height: 1px;
+  background: var(--red);
+}
+
+.page-hero h1 {
+  font-size: clamp(55px,9vw,115px);
+  line-height: 1.05;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.page-hero h1 span {
+  color: var(--red);
+}
+
+.page-hero p {
+  max-width: 620px;
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 55px;
+  max-width: 600px;
+  color: #666;
+  font-family: var(--subheading);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hero-bottom strong {
+  color: var(--red);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 110px 8%;
+}
+
+.section-label {
+  color: var(--red);
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 17px;
+}
+
+.section-title {
+  font-size: clamp(36px,5vw,58px);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.section-title span {
+  color: var(--red);
+}
+
+.section-description {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* SERVICE CARDS */
+
+.services-section {
+  background: linear-gradient(180deg,#080808,#050505);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+  margin-top: 55px;
+}
+
+.service-card {
+  position: relative;
+  min-height: 290px;
+  padding: 35px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(145deg,#151010,#090909 65%);
+  border: 1px solid #292020;
+  transition: .4s ease;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(circle at 85% 15%,rgba(255,0,0,.17),transparent 45%);
+  transition: .4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255,37,37,.65);
+  box-shadow: 0 20px 50px rgba(100,0,0,.16);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+.service-number {
+  color: var(--red);
+  font-family: var(--subheading);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,37,37,.35);
+  background: rgba(255,37,37,.07);
+  color: var(--red);
+  font-size: 21px;
+  transition: .3s;
+}
+
+.service-card:hover .service-icon {
+  background: var(--red);
+  color: #fff;
+  transform: rotate(-8deg);
+}
+
+.service-card h3 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 450px;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  color: #fff;
+  font-family: var(--subheading);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.card-link span {
+  color: var(--red);
+  font-size: 17px;
+  transition: .3s;
+}
+
+.card-link:hover {
+  color: var(--red);
+}
+
+.card-link:hover span {
+  transform: translateX(6px);
+}
+
+/* PROCESS */
+
+.process-section {
+  background: #080808;
+  border-top: 1px solid #1c1515;
+  border-bottom: 1px solid #1c1515;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+  margin-top: 55px;
+}
+
+.process-card {
+  padding: 25px 20px;
+  border-top: 1px solid #3a2222;
+  transition: .3s;
+}
+
+.process-card:hover {
+  border-color: var(--red);
+  background: linear-gradient(180deg,rgba(255,0,0,.06),transparent);
+}
+
+.process-number {
+  color: var(--red);
+  font-family: var(--subheading);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+.process-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.process-card p {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* NOTE / APPROACH */
+
+.approach {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.approach-box {
+  padding: 35px;
+  border: 1px solid #302020;
+  background: linear-gradient(145deg,#170909,#090909);
+}
+
+.approach-box h3 {
+  font-size: 23px;
+  margin-bottom: 17px;
+}
+
+.approach-box p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.approach-list {
+  display: grid;
+  gap: 17px;
+  margin-top: 28px;
+}
+
+.approach-list div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #bbb;
+  font-family: var(--subheading);
+  font-size: 12px;
+}
+
+.approach-list span {
+  color: var(--red);
+  font-size: 16px;
+}
+
+/* CTA */
+
+.cta {
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center,rgba(130,0,0,.3),transparent 65%),
+    #080808;
+  border-top: 1px solid #2a1010;
+  border-bottom: 1px solid #2a1010;
+}
+
+.cta h2 {
+  font-size: clamp(38px,6vw,70px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.cta h2 span {
+  color: var(--red);
+}
+
+.cta p {
+  color: #aaa;
+  max-width: 570px;
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.cta-button {
+  display: inline-flex;
+  margin-top: 32px;
+  padding: 15px 28px;
+  border: 1px solid var(--red);
+  color: white;
+  font-family: var(--subheading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.cta-button:hover {
+  background: var(--red);
+  box-shadow: 0 0 30px rgba(255,0,0,.3);
+  transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #666;
+  font-size: 11px;
+  border-top: 1px solid #222;
+}
+
+footer span {
+  color: var(--red);
+  font-family: var(--subheading);
+  letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TABLET */
+
+@media(max-width:1000px) {
+  nav {
+    gap: 17px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  header {
+    padding: 15px 6%;
+  }
+
+  .menu-btn {
+    display: grid;
+    place-items: center;
+  }
+
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 15px 7% 25px;
+    background: rgba(5,5,5,.98);
+    border-bottom: 1px solid rgba(255,37,37,.25);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: .3s ease;
+  }
+
+  nav.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  nav a {
+    padding: 12px 5px;
+    font-size: 13px;
+  }
+
+  .page-hero {
+    min-height: 530px;
+    padding: 160px 7% 75px;
+  }
+
+  .hero-watermark {
+    top: 35%;
+    font-size: 25vw;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(48px,12vw,85px);
+  }
+
+  section {
+    padding: 80px 7%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .service-card {
+    min-height: 260px;
+    padding: 28px;
+  }
+
+  .approach {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media(max-width:480px) {
+  .logo {
+    font-size: 23px;
+  }
+
+  .page-hero {
+    min-height: 500px;
+  }
+
+  .page-hero p {
+    font-size: 13px;
+  }
+
+  .hero-bottom {
+    font-size: 9px;
+    margin-top: 35px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .service-card h3 {
+    font-size: 22px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .approach-box {
+    padding: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-background"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+<!-- NAVBAR -->
+
+<header>
+  <a href="index.html" class="logo">ADNAN.</a>
+
+  <nav id="main-navigation">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="skills.html">SKILLS</a>
+    <a href="services.html" class="active">SERVICES</a>
+    <a href="work.html">WORK</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+
+  <button
+    class="menu-btn"
+    id="menu-toggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    type="button"
+  >☰</button>
+</header>
+
+<main>
+
+<!-- PAGE HERO -->
+
+<section class="page-hero">
+
+  <div class="hero-watermark">SERVICES</div>
+
+  <div class="hero-content">
+
+    <div class="eyebrow">WHAT I BRING TO THE TABLE</div>
+
+    <h1>
+      CREATIVE<br>
+      <span>SERVICES.</span>
+    </h1>
+
+    <p>
+      Turning ideas into digital experiences through design,
+      technology and creative storytelling. Explore the areas
+      I work on and continue to develop.
+    </p>
+
+    <div class="hero-bottom">
+      <span><strong>06</strong> CREATIVE AREAS</span>
+      <span>DESIGN / DIGITAL / MEDIA</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services-section">
+
+  <div class="section-label reveal">WHAT I DO</div>
+
+  <h2 class="section-title reveal">
+    My Creative <span>Services.</span>
+  </h2>
+
+  <p class="section-description reveal">
+    A collection of creative and digital services focused on
+    building meaningful visuals, websites and content.
+  </p>
+
+  <div class="services-grid">
+
+    <article class="service-card reveal">
+      <div class="card-top">
+        <span class="service-number">01 / WEB</span>
+        <div class="service-icon">⌘</div>
+      </div>
+      <h3>Website Design & Development</h3>
+      <p>
+        Modern website layouts, responsive interfaces and
+        personal portfolio experiences with attention to
+        visual quality and usability.
+      </p>
+      <a href="contact.html" class="card-link">
+        DISCUSS A PROJECT <span>↗</span>
+      </a>
+    </article>
+
+    <article class="service-card reveal">
+      <div class="card-top">
+        <span class="service-number">02 / DESIGN</span>
+        <div class="service-icon">✳</div>
+      </div>
+      <h3>Graphic Design</h3>
+      <p>
+        Creative posters, social media graphics, promotional
+        visuals and digital designs that communicate ideas
+        clearly.
+      </p>
+      <a href="contact.html" class="card-link">
+        DISCUSS A PROJECT <span>↗</span>
+      </a>
+    </article>
+
+    <article class="service-card reveal">
+      <div class="card-top">
+        <span class="service-number">03 / VIDEO</span>
+        <div class="service-icon">▶</div>
+      </div>
+      <h3>Video Editing</h3>
+      <p>
+        Engaging video edits, cinematic sequences, motion
+        graphics, captions and visual storytelling for
+        digital platforms.
+      </p>
+      <a href="contact.html" class="card-link">
+        DISCUSS A PROJECT <span>↗</span>
+      </a>
+    </article>
+
+    <article class="service-card reveal">
+      <div class="card-top">
+        <span class="service-number">04 / BRANDING</span>
+        <div class="service-icon">◈</div>
+      </div>
+      <h3>Digital Branding</h3>
+      <p>
+        Visual identity concepts, brand presentation and
+        creative promotional materials for digital presence.
+      </p>
+      <a href="contact.html" class="card-link">
+        DISCUSS A PROJECT <span>↗</span>
+      </a>
+    </article>
+
+    <article class="service-card reveal">
+      <div class="card-top">
+        <span class="service-number">05 / MARKETING</span>
+        <div class="service-icon">↗</div>
+      </div>
+      <h3>Digital Marketing</h3>
+      <p>
+        Exploring social media strategy, online promotion,
+        content planning and digital audience growth.
+      </p>
+      <a href="contact.html" class="card-link">
+        DISCUSS A PROJECT <span>↗</span>
+      </a>
+    </article>
+
+    <article class="service-card reveal">
+      <div class="card-top">
+        <span class="service-number">06 / CREATIVE</span>
+        <div class="service-icon">✦</div>
+      </div>
+      <h3>Content Creation</h3>
+      <p>
+        Creative content concepts, visual storytelling and
+        digital material designed to capture attention.
+      </p>
+      <a href="contact.html" class="card-link">
+        DISCUSS A PROJECT <span>↗</span>
+      </a>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- WORK PROCESS -->
+
+<section class="process-section">
+
+  <div class="section-label reveal">HOW I WORK</div>
+
+  <h2 class="section-title reveal">
+    My Work <span>Process.</span>
+  </h2>
+
+  <p class="section-description reveal">
+    A simple approach that keeps every creative project
+    organized, focused and clear.
+  </p>
+
+  <div class="process-grid">
+
+    <div class="process-card reveal">
+      <div class="process-number">01 / DISCOVER</div>
+      <h3>Understand</h3>
+      <p>
+        Understand the idea, goals and requirements of
+        the project.
+      </p>
+    </div>
+
+    <div class="process-card reveal">
+      <div class="process-number">02 / PLAN</div>
+      <h3>Plan</h3>
+      <p>
+        Build a clear direction and decide the creative
+        approach.
+      </p>
+    </div>
+
+    <div class="process-card reveal">
+      <div class="process-number">03 / CREATE</div>
+      <h3>Create</h3>
+      <p>
+        Turn the concept into a visual or digital
+        experience.
+      </p>
+    </div>
+
+    <div class="process-card reveal">
+      <div class="process-number">04 / REFINE</div>
+      <h3>Refine</h3>
+      <p>
+        Review the work and improve the final result
+        through feedback.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- APPROACH -->
+
+<section class="approach">
+
+  <div class="reveal">
+
+    <div class="section-label">MY APPROACH</div>
+
+    <h2 class="section-title">
+      Creativity With <span>Purpose.</span>
+    </h2>
+
+    <p class="section-description">
+      I believe good digital work is more than appearance.
+      It should communicate clearly, solve a problem and
+      create a useful experience.
+    </p>
+
+  </div>
+
+  <div class="approach-box reveal">
+
+    <h3>What I Focus On</h3>
+
+    <p>
+      Every project is an opportunity to learn, experiment
+      and create something meaningful.
+    </p>
+
+    <div class="approach-list">
+      <div><span>✦</span> Clean and modern visuals</div>
+      <div><span>✦</span> Responsive design thinking</div>
+      <div><span>✦</span> Creative problem solving</div>
+      <div><span>✦</span> Clear communication</div>
+      <div><span>✦</span> Continuous improvement</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT CTA -->
+
+<section class="cta">
+
+  <div class="section-label reveal">HAVE AN IDEA?</div>
+
+  <h2 class="reveal">
+    Let's Create<br>
+    <span>Something Great.</span>
+  </h2>
+
+  <p class="reveal">
+    Have a creative idea, project or collaboration in mind?
+    Let's connect and explore what we can build together.
+  </p>
+
+  <a href="contact.html" class="cta-button reveal">
+    START A CONVERSATION ↗
+  </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>© 2026 Adnan Mustafa. All rights reserved.</p>
+  <span>CREATIVE MIND / DIGITAL WORLD</span>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menu-toggle");
+const navigation = document.getElementById("main-navigation");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("show");
+
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("show");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    navigation.classList.remove("show");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => observer.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+
+</script>
+
+</body>
+</html>
