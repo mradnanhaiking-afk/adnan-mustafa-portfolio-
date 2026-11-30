@@ -2073,8 +2073,258 @@ document.addEventListener("keydown", event => {
     finishIntro();
   });
 })();
+/* ==================================
+ASSISTANT CHAT FUNCTIONALITY
+================================== */
 
+(() => {
+const launcher = document.getElementById("assistant-launcher");
+const panel = document.getElementById("assistant-window");
+const closeButton = document.getElementById("assistant-close");
+const form = document.getElementById("assistant-form");
+const input = document.getElementById("assistant-input");
+const sendButton = document.getElementById("assistant-send");
+const messages = document.getElementById("assistant-messages");
+const welcome = document.getElementById("assistant-welcome");
+
+if (!launcher || !panel || !form || !input || !messages) return;
+
+let history = [];
+let isSending = false;
+
+function openAssistant() {
+panel.classList.add("open");
+panel.setAttribute("aria-hidden", "false");
+launcher.setAttribute("aria-expanded", "true");
+input.focus();
+}
+
+function closeAssistant() {
+panel.classList.remove("open");
+panel.setAttribute("aria-hidden", "true");
+launcher.setAttribute("aria-expanded", "false");
+}
+
+launcher.addEventListener("click", () => {
+panel.classList.contains("open")
+? closeAssistant()
+: openAssistant();
+});
+
+closeButton.addEventListener("click", closeAssistant);
+
+document.addEventListener("keydown", event => {
+if (event.key === "Escape") closeAssistant();
+});
+
+function scrollToBottom() {
+messages.scrollTop = messages.scrollHeight;
+}
+
+function addMessage(text, sender, extraClass = "") {
+const message = document.createElement("div");
+
+message.className =
+  `assistant-message ${sender} ${extraClass}`.trim();
+
+// textContent prevents AI responses from injecting HTML.
+message.textContent = text;
+
+messages.appendChild(message);
+scrollToBottom();
+
+return message;
+
+}
+
+function showTyping() {
+const typing = document.createElement("div");
+typing.className = "assistant-typing";
+typing.id = "assistant-typing";
+
+for (let i = 0; i < 3; i++) {
+  typing.appendChild(document.createElement("span"));
+}
+
+messages.appendChild(typing);
+scrollToBottom();
+
+}
+
+function hideTyping() {
+document.getElementById("assistant-typing")?.remove();
+}
+
+async function sendMessage(message) {
+const cleanMessage = message.trim();
+
+if (!cleanMessage || isSending) return;
+
+if (welcome) welcome.remove();
+
+addMessage(cleanMessage, "user");
+
+input.value = "";
+isSending = true;
+sendButton.disabled = true;
+
+showTyping();
+
+try {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: cleanMessage,
+      history: history.slice(-12)
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Assistant is temporarily unavailable.");
+  }
+
+  if (typeof data.reply !== "string" || !data.reply.trim()) {
+    throw new Error("No response received. Please try again.");
+  }
+
+  const reply = data.reply.trim();
+
+  history.push(
+    { role: "user", text: cleanMessage },
+    { role: "model", text: reply }
+  );
+
+  history = history.slice(-12);
+
+  hideTyping();
+  addMessage(reply, "bot");
+
+} catch (error) {
+  hideTyping();
+
+  addMessage(
+    error.message || "Something went wrong. Please try again.",
+    "bot",
+    "error"
+  );
+
+  console.error("Assistant error:", error);
+
+} finally {
+  isSending = false;
+  sendButton.disabled = false;
+  input.focus();
+}
+
+}
+
+form.addEventListener("submit", event => {
+event.preventDefault();
+sendMessage(input.value);
+});
+
+messages.addEventListener("click", event => {
+const suggestion = event.target.closest("[data-prompt]");
+
+if (!suggestion) return;
+
+openAssistant();
+sendMessage(suggestion.dataset.prompt);
+
+});
+
+})();
 </script>
+<!-- ASSISTANT LAUNCHER --><button class="assistant-launcher" id="assistant-launcher"
+type="button" aria-label="Open assistant" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3a8 8 0 0 0-8 8v3a2 2 0 0 0 2 2h1v-5H6"/>
+<path d="M20 11a8 8 0 0 0-16 0"/>
+<path d="M17 11h1a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-1z"/>
+<path d="M12 19h3"/>
+</svg>
+</button>
 
+<!-- ASSISTANT WINDOW --><div class="assistant-window" id="assistant-window"
+  role="dialog" aria-label="Assistant chat" aria-hidden="true">  <div class="assistant-header"><div class="assistant-avatar">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="7" width="18" height="13" rx="3"/>
+    <path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/>
+  </svg>
+</div>
+
+<div class="assistant-heading">
+  <h3>ASSISTANT</h3>
+  <p><span class="assistant-online"></span>Adnan's AI</p>
+</div>
+
+<button class="assistant-close" id="assistant-close"
+  type="button" aria-label="Close assistant">×</button>
+
+  </div>  <div class="assistant-messages" id="assistant-messages"
+    aria-live="polite"><div class="assistant-welcome" id="assistant-welcome">
+
+  <div class="welcome-mark">
+    <svg width="27" height="27" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="1.7">
+      <rect x="3" y="7" width="18" height="13" rx="3"/>
+      <path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/>
+    </svg>
+  </div>
+
+  <h4>How can I help you?</h4>
+
+  <p>
+    Ask me about Adnan, his work, technology,
+    programming or anything you're curious about.
+  </p>
+
+  <div class="assistant-suggestions">
+    <button type="button" data-prompt="Tell me about Adnan Mustafa.">
+      About Adnan
+    </button>
+    <button type="button" data-prompt="What projects has Adnan worked on?">
+      His Projects
+    </button>
+    <button type="button" data-prompt="Explain artificial intelligence in simple words.">
+      Explore AI
+    </button>
+  </div>
+
+</div>
+
+  </div>  <div class="assistant-input-area"><form class="assistant-form" id="assistant-form">
+  <input
+    type="text"
+    id="assistant-input"
+    placeholder="Ask anything..."
+    maxlength="4000"
+    autocomplete="off"
+    aria-label="Type your message"
+    required
+  >
+
+  <button class="assistant-send" id="assistant-send"
+    type="submit" aria-label="Send message">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m22 2-7 20-4-9-9-4Z"/>
+      <path d="M22 2 11 13"/>
+    </svg>
+  </button>
+</form>
+
+<p class="assistant-footer-note">
+  POWERED BY AI · ADNAN'S DIGITAL ASSISTANT
+</p>
+
+  </div></div>
 </body>
 </html>
