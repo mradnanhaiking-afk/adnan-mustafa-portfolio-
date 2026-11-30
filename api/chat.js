@@ -1,6 +1,6 @@
 export default async function handler(req, res) {
   const allowedOrigin =
-    "https://mradnanhaiking-afk.github.io";
+       "https://adnan-digital.vercel.app";
 
   // CORS
   res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
