@@ -20,7 +20,7 @@ export default async function handler(req, res) {
 
   try {
     // Environment variable check
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY;  console.log("ENV DIAGNOSTIC:", {   variableExists: Object.prototype.hasOwnProperty.call(     process.env,     "GEMINI_API_KEY"   ),   isString: typeof apiKey === "string",   length: typeof apiKey === "string" ? apiKey.length : 0,   environment: process.env.VERCEL_ENV });
 
     console.log("GEMINI CONFIG CHECK:", {
       exists: Boolean(apiKey),
