@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+
 <title>Adnan Mustafa | Personal Portfolio</title>
 <meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor and Technology Enthusiast.">
-<meta name="theme-color" content="#050505">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script>
 try {
@@ -15,20 +20,10 @@ try {
 } catch (e) {}
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-/* ================================
-   GLOBAL FONT SYSTEM
-================================ */
-
 @font-face {
   font-family: "Blanka";
   src: url("./Blanka.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -36,8 +31,8 @@ try {
   --red: #ff2525;
   --dark: #050505;
   --muted: #a5a5a5;
-  --heading-font: "Blanka", sans-serif;
-  --body-font: "Space Grotesk", sans-serif;
+  --heading: "Blanka", sans-serif;
+  --body: "Space Grotesk", sans-serif;
 }
 
 * {
@@ -50,7 +45,7 @@ try {
 body {
   background: var(--dark);
   color: white;
-  font-family: var(--body-font);
+  font-family: var(--body);
   overflow-x: hidden;
 }
 
@@ -58,46 +53,30 @@ body.intro-active {
   overflow: hidden;
 }
 
+html.intro-seen body.intro-active {
+  overflow-y: auto;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* ALL HEADINGS — BLANKA */
-h1, h2, h3, h4, h5, h6,
-.logo,
-.background-name,
-.section-title,
-.hero h1,
-.skill-card h3,
-.service-card h3,
-.project-card h3 {
-  font-family: var(--heading-font) !important;
-  font-weight: 400 !important;
-  line-height: 1.35;
+h1, h2, h3, h4, .logo, .background-name {
+  font-family: var(--heading);
+  font-weight: normal;
 }
 
-/* BODY TEXT */
-p, li, input, textarea, select, button, label {
-  font-family: var(--body-font);
+p, span, a, button {
+  font-family: var(--body);
 }
 
-/* INTRO ALREADY PLAYED */
-html.intro-seen #cinematic-intro {
-  display: none !important;
-}
+/* INTRO */
 
-html.intro-seen body {
-  overflow-x: hidden;
-}
-
-/* VIDEO INTRO */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  width: 100%;
-  height: 100%;
   background: #000;
   display: flex;
   justify-content: center;
@@ -105,7 +84,7 @@ html.intro-seen body {
   overflow: hidden;
   opacity: 1;
   visibility: visible;
-  transition: opacity 1.2s ease, visibility 1.2s ease;
+  transition: opacity 1s ease, visibility 1s ease;
 }
 
 .intro.is-leaving {
@@ -114,43 +93,32 @@ html.intro-seen body {
   pointer-events: none;
 }
 
+html.intro-seen .intro {
+  display: none !important;
+}
+
 .intro video {
   position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  background: #000;
-}
-
-.intro::after {
-  content: "";
-  position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 40%,
-    rgba(0,0,0,.22) 100%
-  );
+  object-fit: cover;
 }
 
-@media (max-width: 750px) and (orientation: portrait) {
+@media(max-width:750px) and (orientation:portrait) {
   .intro video {
-    position: absolute;
     width: 100vh;
     height: 100vw;
     max-width: none;
     max-height: none;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(90deg);
-    object-fit: cover;
+    transform: translate(-50%,-50%) rotate(90deg);
   }
 }
 
 /* HEADER */
+
 header {
   position: fixed;
   top: 0;
@@ -158,22 +126,23 @@ header {
   width: 100%;
   padding: 22px 8%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   z-index: 100;
-  background: rgba(5,5,5,.78);
+  background: rgba(5,5,5,.82);
   backdrop-filter: blur(15px);
   border-bottom: 1px solid rgba(255,255,255,.06);
 }
 
 .logo {
   font-size: 30px;
-  letter-spacing: 2px;
   color: var(--red);
+  letter-spacing: 2px;
 }
 
 nav {
   display: flex;
+  align-items: center;
   gap: 24px;
 }
 
@@ -188,6 +157,7 @@ nav a:hover {
 }
 
 /* HERO */
+
 .hero {
   min-height: 100vh;
   position: relative;
@@ -197,19 +167,18 @@ nav a:hover {
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 75% 65%, rgba(160,0,0,.35), transparent 45%),
-    radial-gradient(ellipse at 20% 90%, rgba(100,0,0,.25), transparent 50%),
+    radial-gradient(ellipse at 75% 65%,rgba(160,0,0,.35),transparent 45%),
+    radial-gradient(ellipse at 20% 90%,rgba(100,0,0,.25),transparent 50%),
     #050505;
 }
 
-/* RED SMOKE */
 .smoke {
   position: absolute;
-  z-index: 0;
-  pointer-events: none;
   border-radius: 50%;
   filter: blur(90px);
-  opacity: .5;
+  pointer-events: none;
+  z-index: 0;
+  animation: smokeMove 8s ease-in-out infinite alternate;
 }
 
 .smoke-one {
@@ -227,6 +196,7 @@ nav a:hover {
   right: 30%;
   bottom: 20%;
   opacity: .17;
+  animation-delay: -3s;
 }
 
 .smoke-three {
@@ -236,9 +206,14 @@ nav a:hover {
   left: 20%;
   bottom: -100px;
   opacity: .35;
+  animation-delay: -5s;
 }
 
-/* BACKGROUND NAME */
+@keyframes smokeMove {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(-30px,-25px) scale(1.15); }
+}
+
 .background-name {
   position: absolute;
   z-index: 1;
@@ -247,20 +222,15 @@ nav a:hover {
   left: 0;
   transform: translateY(-50%);
   text-align: center;
-  font-size: clamp(100px, 23vw, 340px);
+  font-size: clamp(100px,23vw,340px);
   letter-spacing: 4px;
   white-space: nowrap;
   color: rgba(255,255,255,.09);
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom, transparent 0%, black 25%, black 55%, transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom, transparent 0%, black 25%, black 55%, transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,transparent,black 25%,black 55%,transparent);
+  mask-image: linear-gradient(to bottom,transparent,black 25%,black 55%,transparent);
 }
 
-/* HERO CONTENT */
 .hero-content {
   position: relative;
   z-index: 4;
@@ -276,14 +246,18 @@ nav a:hover {
 }
 
 .hero h1 {
-  font-size: clamp(55px, 7vw, 100px);
-  line-height: 1.35;
+  font-size: clamp(55px,7vw,100px);
+  line-height: 1.25;
   letter-spacing: 2px;
   margin-bottom: 25px;
 }
 
-.hero h1 span {
+.hero h1 span,
+.section-title span {
   color: var(--red);
+}
+
+.hero h1 span {
   text-shadow: 0 0 30px rgba(255,0,0,.45);
 }
 
@@ -314,18 +288,20 @@ nav a:hover {
 .btn:hover {
   background: var(--red);
   box-shadow: 0 0 25px rgba(255,0,0,.4);
+  transform: translateY(-3px);
 }
 
 .btn-secondary {
   border-color: #555;
 }
 
-/* HERO PHOTO */
+/* PROFILE IMAGE */
+
 .hero-photo {
   position: absolute;
   right: 5%;
   bottom: 0;
-  width: min(43%, 480px);
+  width: min(43%,480px);
   height: 85%;
   object-fit: contain;
   object-position: bottom center;
@@ -334,15 +310,12 @@ nav a:hover {
   filter:
     drop-shadow(0 0 20px rgba(255,0,0,.25))
     drop-shadow(0 0 50px rgba(120,0,0,.3));
-  -webkit-mask-image: linear-gradient(
-    to bottom, black 0%, black 75%, transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom, black 0%, black 75%, transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,black 0%,black 75%,transparent 100%);
+  mask-image: linear-gradient(to bottom,black 0%,black 75%,transparent 100%);
 }
 
 /* COMMON SECTIONS */
+
 section {
   padding: 100px 8%;
   position: relative;
@@ -356,14 +329,10 @@ section {
 }
 
 .section-title {
-  font-size: clamp(38px, 5vw, 58px);
+  font-size: clamp(38px,5vw,58px);
   letter-spacing: 2px;
-  line-height: 1.4;
+  line-height: 1.3;
   margin-bottom: 25px;
-}
-
-.section-title span {
-  color: var(--red);
 }
 
 .section-description {
@@ -374,6 +343,7 @@ section {
 }
 
 /* ABOUT */
+
 .about {
   background: #080808;
 }
@@ -396,7 +366,8 @@ section {
   line-height: 1.9;
 }
 
-/* SKILLS, SERVICES AND PROJECTS */
+/* CARDS */
+
 .skills-grid,
 .services-grid,
 .project-grid {
@@ -448,11 +419,13 @@ section {
 }
 
 /* SERVICES */
+
 .services {
   background: #080808;
 }
 
 /* PROJECTS */
+
 .project-card {
   min-height: 180px;
 }
@@ -466,6 +439,7 @@ section {
 }
 
 /* FREELANCE */
+
 .freelance {
   text-align: center;
   background:
@@ -481,6 +455,7 @@ section {
 }
 
 /* CONTACT */
+
 .contact {
   background: #050505;
 }
@@ -502,6 +477,7 @@ section {
 }
 
 /* FOOTER */
+
 footer {
   padding: 30px 8%;
   text-align: center;
@@ -510,7 +486,8 @@ footer {
   font-size: 13px;
 }
 
-/* ANIMATIONS */
+/* ANIMATION */
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -523,6 +500,7 @@ footer {
 }
 
 /* MOBILE */
+
 @media(max-width:750px) {
   header {
     padding: 18px 5%;
@@ -551,8 +529,7 @@ footer {
   }
 
   .hero h1 {
-    font-size: clamp(45px, 11vw, 65px);
-    line-height: 1.4;
+    font-size: clamp(45px,11vw,65px);
   }
 
   .hero-content p {
@@ -563,7 +540,6 @@ footer {
   .background-name {
     font-size: 24vw;
     letter-spacing: 2px;
-    top: 48%;
   }
 
   .hero-photo {
@@ -602,7 +578,9 @@ footer {
 }
 
 @media(prefers-reduced-motion:reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
@@ -613,29 +591,19 @@ footer {
 
 <body class="intro-active">
 
-<!-- CINEMATIC VIDEO INTRO -->
+<!-- VIDEO INTRO -->
 <div class="intro" id="cinematic-intro">
-  <video
-    id="intro-video"
-    autoplay
-    muted
-    playsinline
-    preload="auto"
-    disablepictureinpicture
-    controlslist="nodownload nofullscreen noremoteplayback"
-  >
-    <source
-      src="https://raw.githubusercontent.com/mradnanhaiking-afk/adnan-mustafa-portfolio-/main/WhatsApp%20Video%202026-11-28%20at%209.02.37%20PM.mp4"
-      type="video/mp4"
-    >
+  <video id="intro-video" autoplay muted playsinline preload="auto">
+    <source src="https://raw.githubusercontent.com/mradnanhaiking-afk/adnan-mustafa-portfolio-/main/WhatsApp%20Video%202026-11-28%20at%209.02.37%20PM.mp4" type="video/mp4">
   </video>
 </div>
 
 <!-- HEADER -->
 <header>
   <div class="logo">ADNAN.</div>
+
   <nav>
-    <a href="#home">Home</a>
+    <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="skills.html">Skills</a>
     <a href="work.html">Work</a>
@@ -645,6 +613,7 @@ footer {
 
 <!-- HERO -->
 <div class="hero" id="home">
+
   <div class="smoke smoke-one"></div>
   <div class="smoke smoke-two"></div>
   <div class="smoke smoke-three"></div>
@@ -672,7 +641,7 @@ footer {
   </div>
 
   <img
-    src="./assets/images/file_000000008474820883ed947f860ef55f.png"
+    src="./file_000000008474820883ed947f860ef55f.png"
     class="hero-photo"
     alt="Adnan Mustafa"
   >
@@ -681,6 +650,7 @@ footer {
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="about-grid">
+
     <div>
       <div class="section-label">WHO AM I?</div>
       <h2 class="section-title">About <span>Me</span></h2>
@@ -701,6 +671,7 @@ footer {
         another opportunity to create something meaningful.
       </p>
     </div>
+
   </div>
 </section>
 
@@ -715,6 +686,7 @@ footer {
   </p>
 
   <div class="skills-grid">
+
     <div class="skill-card">
       <span class="skill-number">01 / DESIGN</span>
       <h3>Graphic Design</h3>
@@ -762,6 +734,7 @@ footer {
       <h3>Creative Problem Solving</h3>
       <p>Finding fresh ideas and practical solutions to challenges.</p>
     </div>
+
   </div>
 </section>
 
@@ -771,6 +744,7 @@ footer {
   <h2 class="section-title">My <span>Expertise</span></h2>
 
   <div class="services-grid">
+
     <div class="service-card">
       <h3>Website Creation</h3>
       <p>Creative portfolio and modern website design.</p>
@@ -790,6 +764,7 @@ footer {
       <h3>Brand Promotion</h3>
       <p>Exploring digital branding and promotional content.</p>
     </div>
+
   </div>
 </section>
 
@@ -803,6 +778,7 @@ footer {
   </p>
 
   <div class="project-grid">
+
     <div class="project-card">
       <span>PROJECT 01</span>
       <h3>Personal Portfolio</h3>
@@ -820,6 +796,7 @@ footer {
       <h3>Website Design</h3>
       <p>Exploring modern website layouts and user experiences.</p>
     </div>
+
   </div>
 </section>
 
@@ -902,18 +879,20 @@ footer {
     document.body.classList.remove("intro-active");
     video.pause();
 
-    setTimeout(() => {
-      intro.remove();
-    }, 1300);
+    setTimeout(() => intro.remove(), 1100);
   }
-
-  video.muted = true;
 
   video.addEventListener("ended", finishIntro);
   video.addEventListener("error", finishIntro);
   video.addEventListener("abort", finishIntro);
 
-  video.play().catch(finishIntro);
+  // Prevent the intro from blocking the site indefinitely.
+  const fallback = setTimeout(finishIntro, 20000);
+
+  video.play().catch(() => {
+    clearTimeout(fallback);
+    finishIntro();
+  });
 })();
 </script>
 
