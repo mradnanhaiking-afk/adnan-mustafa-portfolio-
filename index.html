@@ -7,7 +7,6 @@
 <meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor and Technology Enthusiast.">
 <meta name="theme-color" content="#050505">
 
-<!-- CHECK INTRO BEFORE PAGE RENDERS -->
 <script>
 try {
   if (sessionStorage.getItem("adnanIntroPlayed") === "true") {
@@ -16,22 +15,23 @@ try {
 } catch (e) {}
 </script>
 
-<!-- BODY FONT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-/* CUSTOM FONT */
+/* ================================
+   GLOBAL FONT SYSTEM
+================================ */
+
 @font-face {
   font-family: "Blanka";
   src: url("./Blanka.otf") format("opentype");
-  font-weight: normal;
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-/* ROOT */
 :root {
   --red: #ff2525;
   --dark: #050505;
@@ -63,7 +63,7 @@ a {
   text-decoration: none;
 }
 
-/* ALL HEADINGS */
+/* ALL HEADINGS — BLANKA */
 h1, h2, h3, h4, h5, h6,
 .logo,
 .background-name,
@@ -72,8 +72,14 @@ h1, h2, h3, h4, h5, h6,
 .skill-card h3,
 .service-card h3,
 .project-card h3 {
-  font-family: "Blanka", sans-serif !important;
-  font-weight: normal;
+  font-family: var(--heading-font) !important;
+  font-weight: 400 !important;
+  line-height: 1.35;
+}
+
+/* BODY TEXT */
+p, li, input, textarea, select, button, label {
+  font-family: var(--body-font);
 }
 
 /* INTRO ALREADY PLAYED */
@@ -271,7 +277,7 @@ nav a:hover {
 
 .hero h1 {
   font-size: clamp(55px, 7vw, 100px);
-  line-height: 1.2;
+  line-height: 1.35;
   letter-spacing: 2px;
   margin-bottom: 25px;
 }
@@ -352,7 +358,7 @@ section {
 .section-title {
   font-size: clamp(38px, 5vw, 58px);
   letter-spacing: 2px;
-  line-height: 1.3;
+  line-height: 1.4;
   margin-bottom: 25px;
 }
 
@@ -546,7 +552,7 @@ footer {
 
   .hero h1 {
     font-size: clamp(45px, 11vw, 65px);
-    line-height: 1.3;
+    line-height: 1.4;
   }
 
   .hero-content p {
@@ -859,7 +865,6 @@ footer {
   </a>
 </section>
 
-<!-- FOOTER -->
 <footer>
   © 2026 Adnan Mustafa. Built with creativity.
 </footer>
@@ -875,7 +880,6 @@ footer {
     return;
   }
 
-  // Already played in this tab
   try {
     if (sessionStorage.getItem("adnanIntroPlayed") === "true") {
       intro.remove();
