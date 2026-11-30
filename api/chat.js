@@ -1,6 +1,5 @@
 export default async function handler(req, res) {
-  const allowedOrigin =
-       "https://adnan-digital.vercel.app";
+  const allowedOrigin = "https://adnan-digital.vercel.app";
 
   // CORS
   res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
@@ -8,6 +7,7 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");
 
+  // Handle browser preflight request
   if (req.method === "OPTIONS") {
     return res.status(204).end();
   }
