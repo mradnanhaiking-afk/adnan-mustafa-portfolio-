@@ -8,7 +8,6 @@
 <title>Adnan Mustafa | Personal Portfolio</title>
 <meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor and Technology Enthusiast.">
 
-<!-- INTRO SESSION CONTROL -->
 <script>
 (() => {
   try {
@@ -76,9 +75,7 @@ h3, h4 {
   font-weight: 700;
 }
 
-/* =========================
-   CINEMATIC INTRO
-========================= */
+/* CINEMATIC INTRO */
 
 .intro {
   position: fixed;
@@ -134,9 +131,7 @@ html.intro-first-visit .intro {
   }
 }
 
-/* =========================
-   NAVIGATION
-========================= */
+/* NAVIGATION */
 
 header {
   position: fixed;
@@ -211,9 +206,7 @@ nav a.active::after {
   border-radius: 8px;
 }
 
-/* =========================
-   NEW CINEMATIC HERO
-========================= */
+/* HERO */
 
 .hero {
   position: relative;
@@ -227,8 +220,6 @@ nav a.active::after {
     radial-gradient(ellipse at 15% 90%, rgba(75,0,0,.2), transparent 45%),
     #050505;
 }
-
-/* Background lighting */
 
 .hero::before {
   content: "";
@@ -251,7 +242,7 @@ nav a.active::after {
   background: linear-gradient(to bottom, transparent, #050505);
 }
 
-/* Smoke effects */
+/* SMOKE */
 
 .smoke {
   position: absolute;
@@ -296,7 +287,7 @@ nav a.active::after {
   to { transform: translate3d(35px,-25px,0) scale(1.18); }
 }
 
-/* Giant background typography */
+/* GIANT NAME */
 
 .hero-name {
   position: absolute;
@@ -331,7 +322,7 @@ nav a.active::after {
   color: rgba(255,255,255,.48);
 }
 
-/* Center portrait */
+/* CENTER PORTRAIT */
 
 .hero-photo {
   position: absolute;
@@ -366,7 +357,7 @@ nav a.active::after {
   }
 }
 
-/* Hero copy */
+/* HERO CONTENT */
 
 .hero-content {
   position: absolute;
@@ -440,8 +431,6 @@ nav a.active::after {
   border-color: var(--red);
 }
 
-/* Small hero details */
-
 .hero-index {
   position: absolute;
   z-index: 7;
@@ -460,7 +449,7 @@ nav a.active::after {
   font-size: 13px;
 }
 
-/* Scroll indicator */
+/* SCROLL INDICATOR */
 
 .scroll-indicator {
   position: absolute;
@@ -492,9 +481,7 @@ nav a.active::after {
   100% { transform: scaleY(.3); transform-origin: bottom; }
 }
 
-/* =========================
-   COMMON SECTIONS
-========================= */
+/* COMMON SECTIONS */
 
 section {
   padding: 100px 8%;
@@ -689,9 +676,7 @@ footer {
   }
 }
 
-/* =========================
-   TABLET
-========================= */
+/* TABLET */
 
 @media(max-width:1000px) {
   nav {
@@ -712,9 +697,7 @@ footer {
   }
 }
 
-/* =========================
-   MOBILE
-========================= */
+/* MOBILE */
 
 @media(max-width:850px) {
   header {
@@ -825,10 +808,7 @@ footer {
     font-size: 10px;
   }
 
-  .hero-index {
-    display: none;
-  }
-
+  .hero-index,
   .scroll-indicator {
     display: none;
   }
@@ -976,9 +956,9 @@ footer {
   >☰</button>
 </header>
 
-<!-- HERO SECTION -->
-
 <main>
+
+<!-- HERO SECTION -->
 
 <div class="hero" id="home">
 
@@ -986,23 +966,19 @@ footer {
   <div class="smoke smoke-two"></div>
   <div class="smoke smoke-three"></div>
 
-  <!-- GIANT NAME BEHIND PORTRAIT -->
-
   <div class="hero-name">
     <h1>ADNAN</h1>
     <span>MUSTAFA</span>
   </div>
 
-  <!-- CENTER PORTRAIT -->
+  <!-- UPDATED TRANSPARENT PNG -->
 
   <img
-    src="./file_000000008474820883ed947f860ef55f.png"
+    src="./81347-removebg-preview.png"
     class="hero-photo"
     alt="Adnan Mustafa"
     fetchpriority="high"
   >
-
-  <!-- HERO CONTENT -->
 
   <div class="hero-content">
 
@@ -1297,6 +1273,7 @@ footer {
 <!-- JAVASCRIPT -->
 
 <script>
+
 /* MOBILE NAVIGATION */
 
 const menuToggle = document.getElementById("menu-toggle");
@@ -1334,7 +1311,6 @@ document.addEventListener("keydown", event => {
   const shouldPlayIntro =
     document.documentElement.classList.contains("intro-first-visit");
 
-  // Skip intro when returning to Home in the same tab.
   if (!shouldPlayIntro) {
     if (video) video.pause();
     if (intro) intro.remove();
@@ -1381,6 +1357,7 @@ document.addEventListener("keydown", event => {
     finishIntro();
   });
 })();
+
 </script>
 
 </body>
