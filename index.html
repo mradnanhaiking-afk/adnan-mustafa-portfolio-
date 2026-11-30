@@ -8,7 +8,6 @@
 <meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor, Digital Marketing Learner and Technology Enthusiast.">
 <meta name="theme-color" content="#050505">
 
-<!-- GOOGLE FONT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,12 +15,14 @@
 <style>
 
 /* =========================
-   CUSTOM FONTS
+   CUSTOM FONT
 ========================= */
 
 @font-face {
   font-family: "Blanka";
-  src: url("./assets/fonts/Blanka.otf") format("opentype");
+  src: url("./Blanka.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -33,8 +34,8 @@
   --red: #ff2525;
   --dark: #050505;
   --muted: #a5a5a5;
-  --heading-font: "Blanka", sans-serif;
-  --body-font: "Space Grotesk", sans-serif;
+  --heading: "Blanka", sans-serif;
+  --body: "Space Grotesk", sans-serif;
 }
 
 * {
@@ -47,7 +48,7 @@
 body {
   background: var(--dark);
   color: white;
-  font-family: var(--body-font);
+  font-family: var(--body);
   overflow-x: hidden;
 }
 
@@ -60,12 +61,8 @@ a {
   text-decoration: none;
 }
 
-/* HEADINGS */
-
-h1, h2, h3,
-.logo,
-.background-name {
-  font-family: var(--heading-font);
+h1, h2, h3, .logo, .background-name {
+  font-family: var(--heading);
   font-weight: normal;
 }
 
@@ -105,7 +102,7 @@ h1, h2, h3,
   background: #000;
 }
 
-@media (max-width: 750px) and (orientation: portrait) {
+@media (max-width:750px) and (orientation:portrait) {
   .intro video {
     position: absolute;
     width: 100vh;
@@ -114,9 +111,8 @@ h1, h2, h3,
     max-height: none;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(90deg);
+    transform: translate(-50%,-50%) rotate(90deg);
     object-fit: cover;
-    object-position: center;
   }
 }
 
@@ -148,6 +144,7 @@ header {
   z-index: 100;
   background: rgba(5,5,5,.78);
   backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   border-bottom: 1px solid rgba(255,255,255,.06);
 }
 
@@ -159,6 +156,7 @@ header {
 
 nav {
   display: flex;
+  align-items: center;
   gap: 24px;
 }
 
@@ -168,7 +166,8 @@ nav a {
   transition: .3s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
   color: var(--red);
 }
 
@@ -240,8 +239,8 @@ nav a:hover {
   left: 0;
   transform: translateY(-50%);
   text-align: center;
-  font-size: clamp(100px, 23vw, 340px);
-  letter-spacing: 4px;
+  font-size: clamp(100px,23vw,340px);
+  letter-spacing: 3px;
   white-space: nowrap;
   color: rgba(255,255,255,.09);
   pointer-events: none;
@@ -280,7 +279,7 @@ nav a:hover {
 }
 
 .hero h1 {
-  font-size: clamp(55px, 7vw, 100px);
+  font-size: clamp(55px,7vw,100px);
   line-height: 1.2;
   letter-spacing: 2px;
   margin-bottom: 25px;
@@ -330,12 +329,11 @@ nav a:hover {
   position: absolute;
   right: 5%;
   bottom: 0;
-  width: min(43%, 480px);
+  width: min(43%,480px);
   height: 85%;
   object-fit: contain;
   object-position: bottom center;
   z-index: 3;
-
   mix-blend-mode: screen;
 
   filter:
@@ -374,7 +372,7 @@ section {
 }
 
 .section-title {
-  font-size: clamp(38px, 5vw, 58px);
+  font-size: clamp(38px,5vw,58px);
   letter-spacing: 2px;
   line-height: 1.3;
   margin-bottom: 25px;
@@ -572,25 +570,30 @@ footer {
 @media(max-width:750px) {
 
   header {
-    padding: 18px 5%;
+    padding: 16px 5%;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .logo {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   nav {
-    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
   }
 
   nav a {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .hero {
     min-height: 100vh;
     align-items: flex-start;
-    padding: 145px 7% 0;
+    padding: 160px 7% 0;
   }
 
   .hero-content {
@@ -598,7 +601,7 @@ footer {
   }
 
   .hero h1 {
-    font-size: clamp(45px, 11vw, 65px);
+    font-size: clamp(45px,11vw,65px);
     line-height: 1.3;
   }
 
@@ -635,33 +638,25 @@ footer {
 }
 
 @media(max-width:380px) {
-
   nav {
-    gap: 7px;
+    gap: 9px;
   }
 
   nav a {
-    font-size: 9px;
+    font-size: 10px;
   }
-
-  .logo {
-    font-size: 21px;
-  }
-
 }
 
-/* =========================
-   REDUCED MOTION
-========================= */
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion:reduce) {
-
-  * {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
   }
-
 }
 
 </style>
@@ -669,7 +664,7 @@ footer {
 
 <body class="intro-active">
 
-<!-- CINEMATIC VIDEO INTRO -->
+<!-- VIDEO INTRO -->
 
 <div class="intro" id="cinematic-intro">
 
@@ -694,14 +689,15 @@ footer {
 
 <header>
 
-  <div class="logo">ADNAN.</div>
+  <a href="index.html" class="logo">ADNAN.</a>
 
   <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#work">Work</a>
-    <a href="#contact">Contact</a>
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="contact.html">Contact</a>
   </nav>
 
 </header>
@@ -734,28 +730,27 @@ footer {
     </p>
 
     <div class="buttons">
-      <a href="#work" class="btn">EXPLORE MY WORK</a>
-      <a href="#contact" class="btn btn-secondary">CONTACT ME</a>
+      <a href="work.html" class="btn">EXPLORE MY WORK</a>
+      <a href="contact.html" class="btn btn-secondary">CONTACT ME</a>
     </div>
 
   </div>
 
   <img
-    src="./assets/images/file_000000008474820883ed947f860ef55f.png"
+    src="./file_000000008474820883ed947f860ef55f.png"
     class="hero-photo"
     alt="Adnan Mustafa"
   >
 
 </div>
 
-<!-- ABOUT -->
+<!-- ABOUT PREVIEW -->
 
 <section class="about" id="about">
 
   <div class="about-grid">
 
     <div>
-
       <div class="section-label">WHO AM I?</div>
 
       <h2 class="section-title">
@@ -769,24 +764,23 @@ footer {
         and creating things that make an impact.
       </p>
 
+      <a href="about.html" class="btn">DISCOVER MORE</a>
     </div>
 
     <div class="about-box">
-
       <p>
         My journey is about continuous learning and creativity.
         From designing and editing to exploring web development
         and digital marketing, I believe every new skill is
         another opportunity to create something meaningful.
       </p>
-
     </div>
 
   </div>
 
 </section>
 
-<!-- SKILLS -->
+<!-- SKILLS PREVIEW -->
 
 <section id="skills">
 
@@ -827,35 +821,13 @@ footer {
       <p>Visual storytelling, cinematic edits and engaging content.</p>
     </div>
 
-    <div class="skill-card">
-      <span class="skill-number">05 / MARKETING</span>
-      <h3>Digital Marketing</h3>
-      <p>Exploring branding, promotion and online growth.</p>
-    </div>
-
-    <div class="skill-card">
-      <span class="skill-number">06 / CONTENT</span>
-      <h3>Content Creation</h3>
-      <p>Creating interesting and engaging digital content.</p>
-    </div>
-
-    <div class="skill-card">
-      <span class="skill-number">07 / FREELANCE</span>
-      <h3>Freelancing</h3>
-      <p>Exploring independent projects and creative collaboration.</p>
-    </div>
-
-    <div class="skill-card">
-      <span class="skill-number">08 / CREATIVE THINKING</span>
-      <h3>Creative Problem Solving</h3>
-      <p>Finding fresh ideas and practical solutions to challenges.</p>
-    </div>
-
   </div>
+
+  <a href="skills.html" class="btn">ALL MY SKILLS</a>
 
 </section>
 
-<!-- SERVICES -->
+<!-- SERVICES PREVIEW -->
 
 <section class="services">
 
@@ -889,9 +861,11 @@ footer {
 
   </div>
 
+  <a href="services.html" class="btn">EXPLORE SERVICES</a>
+
 </section>
 
-<!-- PROJECTS -->
+<!-- PROJECTS PREVIEW -->
 
 <section id="work">
 
@@ -927,6 +901,8 @@ footer {
 
   </div>
 
+  <a href="work.html" class="btn">VIEW ALL PROJECTS</a>
+
 </section>
 
 <!-- FREELANCING -->
@@ -944,11 +920,11 @@ footer {
     and freelance projects.
   </p>
 
-  <a href="#contact" class="btn">LET'S CONNECT</a>
+  <a href="contact.html" class="btn">LET'S CONNECT</a>
 
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT PREVIEW -->
 
 <section class="contact" id="contact">
 
@@ -981,8 +957,8 @@ footer {
 
   </div>
 
-  <a href="mailto:mradnanmustafa9@gmail.com" class="btn">
-    SEND ME AN EMAIL
+  <a href="contact.html" class="btn">
+    CONTACT ME
   </a>
 
 </section>
@@ -993,7 +969,7 @@ footer {
   © 2026 Adnan Mustafa. Built with creativity.
 </footer>
 
-<!-- INTRO JAVASCRIPT -->
+<!-- VIDEO INTRO JAVASCRIPT -->
 
 <script>
 (() => {
@@ -1037,6 +1013,7 @@ footer {
 
   video.addEventListener("ended", finishIntro);
   video.addEventListener("error", finishIntro);
+  video.addEventListener("abort", finishIntro);
 
   video.addEventListener("stalled", () => {
     if (video.readyState === 0) {
@@ -1044,7 +1021,10 @@ footer {
     }
   });
 
-  video.addEventListener("abort", finishIntro);
+  // Fallback if video does not start
+  video.addEventListener("loadeddata", () => {
+    video.play().catch(finishIntro);
+  });
 
 })();
 </script>
