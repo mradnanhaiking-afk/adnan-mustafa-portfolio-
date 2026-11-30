@@ -1,1 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Adnan Mustafa</title>
 
+<style>
+@font-face {
+  font-family: "Blanka";
+  src: url("./Blanka.otf") format("opentype");
+  font-display: swap;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080808;
+  --panel: #101010;
+  --red: #ff2638;
+  --text: #f5f5f5;
+  --muted: #929292;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,38,56,.13), transparent 30%),
+    radial-gradient(circle at 85% 75%, rgba(255,38,56,.08), transparent 28%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  width: 100%;
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,8,8,.88);
+  backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Blanka', sans-serif;
+  font-size: 23px;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--red); }
+
+nav {
+  display: flex;
+  gap: 27px;
+}
+
+nav a {
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+nav a:hover, nav a.active { color: var(--red); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.container {
+  width: 86%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.hero {
+  padding: 100px 0 65px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Blanka', sans-serif;
+  font-size: clamp(48px, 8vw, 100px);
+  letter-spacing: 3px;
+  line-height: 1.2;
+}
+
+.hero h1 span { color: var(--red); }
+
+.hero p {
+  max-width: 560px;
+  margin: 24px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 35px;
+  padding-bottom: 110px;
+  align-items: start;
+}
+
+.info-panel, .form-panel {
+  background: rgba(16,16,16,.88);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 35px;
+}
+
+.section-label {
+  color: var(--red);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.info-panel h2, .form-panel h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 29px;
+  margin-bottom: 13px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.info-card {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-card:last-child { border: 0; }
+
+.info-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255,38,56,.1);
+  color: var(--red);
+  font-size: 19px;
+}
+
+.info-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 7px;
+}
+
+.info-card strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.form-panel h2 { margin-bottom: 8px; }
+
+.form-panel .description { margin-bottom: 28px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.field.full { grid-column: 1 / -1; }
+
+.field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ddd;
+  letter-spacing: .5px;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  background: #090909;
+  border: 1px solid rgba(255,255,255,.11);
+  outline: none;
+  border-radius: 9px;
+  padding: 15px;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(255,38,56,.08);
+}
+
+.field textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+.field select option { background: #111; }
+
+.submit-btn {
+  width: 100%;
+  padding: 17px;
+  background: var(--red);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.submit-btn:hover {
+  background: white;
+  color: black;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255,38,56,.15);
+}
+
+.form-note {
+  text-align: center;
+  color: #666;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+.social-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 27px;
+}
+
+.social-row a {
+  border: 1px solid var(--border);
+  padding: 11px 15px;
+  border-radius: 7px;
+  font-size: 11px;
+  color: #aaa;
+  transition: .3s;
+}
+
+.social-row a:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 27px 7%;
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+}
+
+footer span { color: var(--red); }
+
+@media(max-width: 850px) {
+  header { padding: 0 5%; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #0b0b0b;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    gap: 22px;
+  }
+  nav.show { display: flex; }
+  .menu-btn { display: block; }
+  .container { width: 90%; }
+  .contact-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 520px) {
+  .hero { padding: 75px 0 45px; }
+  .hero h1 { font-size: 49px; }
+  .info-panel, .form-panel { padding: 24px 19px; }
+  .form-grid { grid-template-columns: 1fr; gap: 0; }
+  .field.full { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">ADNAN<span>.</span></a>
+
+  <nav id="navigation">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="skills.html">SKILLS</a>
+    <a href="services.html">SERVICES</a>
+    <a href="work.html">WORK</a>
+    <a href="contact.html" class="active">CONTACT</a>
+  </nav>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">LET'S CONNECT</div>
+    <h1>GET IN <span>TOUCH</span></h1>
+    <p>
+      Have a project, collaboration idea or just want to discuss something?
+      Send me a message. Let's create something meaningful.
+    </p>
+  </section>
+
+  <section class="container contact-layout">
+
+    <div class="info-panel">
+      <div class="section-label">CONTACT DETAILS</div>
+      <h2>Let's Talk.</h2>
+      <p class="description">
+        I'm open to creative projects, professional opportunities,
+        collaborations and interesting conversations.
+      </p>
+
+      <div class="info-card">
+        <div class="info-icon">✉</div>
+        <div>
+          <small>EMAIL ADDRESS</small>
+          <strong>mradnanmustafa9@gmail.com</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">☎</div>
+        <div>
+          <small>PHONE NUMBER</small>
+          <strong>+91 7654418002</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">⌖</div>
+        <div>
+          <small>LOCATION</small>
+          <strong>Jharkhand, India</strong>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="https://github.com/mradnanhaiking-afk" target="_blank">GitHub ↗</a>
+        <a href="mailto:mradnanmustafa9@gmail.com">Email ↗</a>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <div class="section-label">SEND A MESSAGE</div>
+      <h2>Start a Conversation.</h2>
+      <p class="description">
+        Fill out the form below. I'll get back to you as soon as possible.
+      </p>
+
+      <form id="contactForm">
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="name">YOUR NAME *</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">EMAIL ADDRESS *</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">PHONE NUMBER</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter phone number">
+          </div>
+
+          <div class="field">
+            <label for="subject">SUBJECT *</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select a subject</option>
+              <option>Website Development</option>
+              <option>Graphic Design</option>
+              <option>Video Editing</option>
+              <option>Digital Marketing</option>
+              <option>Collaboration</option>
+              <option>Other Enquiry</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="message">YOUR MESSAGE *</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project or idea..." required></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">SEND MESSAGE ↗</button>
+        <p class="form-note" id="formNote">
+          Your message will be handled securely once the database is connected.
+        </p>
+      </form>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2026 <span>ADNAN MUSTAFA</span>. ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navigation').classList.toggle('show');
+}
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('formNote').textContent =
+    'Design ready. Database connection is not enabled yet.';
+});
+</script>
+
+</body>
+</html>
