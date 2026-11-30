@@ -1,8 +1,21 @@
 export default async function handler(req, res) {
+  const allowedOrigin =
+    "https://mradnanhaiking-afk.github.io";
+
+  res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Cache-Control", "no-store");
 
+  // Browser CORS preflight
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
   }
 
   try {
@@ -93,8 +106,7 @@ RULES:
       console.error("Gemini API error:", response.status, data);
 
       return res.status(502).json({
-        error: data.error?.message ||
-          "Gemini service returned an error."
+        error: "Gemini service returned an error."
       });
     }
 
@@ -104,8 +116,6 @@ RULES:
       .trim();
 
     if (!reply) {
-      console.error("Unexpected Gemini response:", data);
-
       return res.status(502).json({
         error: "AI could not generate a response."
       });
