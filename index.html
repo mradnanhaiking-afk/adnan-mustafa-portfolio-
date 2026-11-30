@@ -3,21 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Adnan Mustafa | Personal Portfolio</title>
-<meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor, Digital Marketing Learner and Technology Enthusiast.">
+<meta name="description" content="Adnan Mustafa - Creative Designer, Web Designer, Video Editor and Technology Enthusiast.">
 <meta name="theme-color" content="#050505">
 
+<!-- CHECK INTRO BEFORE PAGE RENDERS -->
+<script>
+try {
+  if (sessionStorage.getItem("adnanIntroPlayed") === "true") {
+    document.documentElement.classList.add("intro-seen");
+  }
+} catch (e) {}
+</script>
+
+<!-- BODY FONT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-/* =========================
-   CUSTOM FONT
-========================= */
-
+/* CUSTOM FONT */
 @font-face {
   font-family: "Blanka";
   src: url("./Blanka.otf") format("opentype");
@@ -26,16 +31,13 @@
   font-display: swap;
 }
 
-/* =========================
-   ROOT
-========================= */
-
+/* ROOT */
 :root {
   --red: #ff2525;
   --dark: #050505;
   --muted: #a5a5a5;
-  --heading: "Blanka", sans-serif;
-  --body: "Space Grotesk", sans-serif;
+  --heading-font: "Blanka", sans-serif;
+  --body-font: "Space Grotesk", sans-serif;
 }
 
 * {
@@ -48,7 +50,7 @@
 body {
   background: var(--dark);
   color: white;
-  font-family: var(--body);
+  font-family: var(--body-font);
   overflow-x: hidden;
 }
 
@@ -61,15 +63,29 @@ a {
   text-decoration: none;
 }
 
-h1, h2, h3, .logo, .background-name {
-  font-family: var(--heading);
+/* ALL HEADINGS */
+h1, h2, h3, h4, h5, h6,
+.logo,
+.background-name,
+.section-title,
+.hero h1,
+.skill-card h3,
+.service-card h3,
+.project-card h3 {
+  font-family: "Blanka", sans-serif !important;
   font-weight: normal;
 }
 
-/* =========================
-   VIDEO INTRO
-========================= */
+/* INTRO ALREADY PLAYED */
+html.intro-seen #cinematic-intro {
+  display: none !important;
+}
 
+html.intro-seen body {
+  overflow-x: hidden;
+}
+
+/* VIDEO INTRO */
 .intro {
   position: fixed;
   inset: 0;
@@ -102,20 +118,6 @@ h1, h2, h3, .logo, .background-name {
   background: #000;
 }
 
-@media (max-width:750px) and (orientation:portrait) {
-  .intro video {
-    position: absolute;
-    width: 100vh;
-    height: 100vw;
-    max-width: none;
-    max-height: none;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%) rotate(90deg);
-    object-fit: cover;
-  }
-}
-
 .intro::after {
   content: "";
   position: absolute;
@@ -128,10 +130,21 @@ h1, h2, h3, .logo, .background-name {
   );
 }
 
-/* =========================
-   NAVIGATION
-========================= */
+@media (max-width: 750px) and (orientation: portrait) {
+  .intro video {
+    position: absolute;
+    width: 100vh;
+    height: 100vw;
+    max-width: none;
+    max-height: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    object-fit: cover;
+  }
+}
 
+/* HEADER */
 header {
   position: fixed;
   top: 0;
@@ -144,7 +157,6 @@ header {
   z-index: 100;
   background: rgba(5,5,5,.78);
   backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
   border-bottom: 1px solid rgba(255,255,255,.06);
 }
 
@@ -156,7 +168,6 @@ header {
 
 nav {
   display: flex;
-  align-items: center;
   gap: 24px;
 }
 
@@ -166,15 +177,11 @@ nav a {
   transition: .3s;
 }
 
-nav a:hover,
-nav a.active {
+nav a:hover {
   color: var(--red);
 }
 
-/* =========================
-   HERO
-========================= */
-
+/* HERO */
 .hero {
   min-height: 100vh;
   position: relative;
@@ -183,17 +190,13 @@ nav a.active {
   padding: 130px 8% 70px;
   overflow: hidden;
   isolation: isolate;
-
   background:
-    radial-gradient(ellipse at 75% 65%,
-      rgba(160,0,0,.35), transparent 45%),
-    radial-gradient(ellipse at 20% 90%,
-      rgba(100,0,0,.25), transparent 50%),
+    radial-gradient(ellipse at 75% 65%, rgba(160,0,0,.35), transparent 45%),
+    radial-gradient(ellipse at 20% 90%, rgba(100,0,0,.25), transparent 50%),
     #050505;
 }
 
 /* RED SMOKE */
-
 .smoke {
   position: absolute;
   z-index: 0;
@@ -230,7 +233,6 @@ nav a.active {
 }
 
 /* BACKGROUND NAME */
-
 .background-name {
   position: absolute;
   z-index: 1;
@@ -239,31 +241,20 @@ nav a.active {
   left: 0;
   transform: translateY(-50%);
   text-align: center;
-  font-size: clamp(100px,23vw,340px);
-  letter-spacing: 3px;
+  font-size: clamp(100px, 23vw, 340px);
+  letter-spacing: 4px;
   white-space: nowrap;
   color: rgba(255,255,255,.09);
   pointer-events: none;
-
   -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 25%,
-    black 55%,
-    transparent 100%
+    to bottom, transparent 0%, black 25%, black 55%, transparent 100%
   );
-
   mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 25%,
-    black 55%,
-    transparent 100%
+    to bottom, transparent 0%, black 25%, black 55%, transparent 100%
   );
 }
 
 /* HERO CONTENT */
-
 .hero-content {
   position: relative;
   z-index: 4;
@@ -279,7 +270,7 @@ nav a.active {
 }
 
 .hero h1 {
-  font-size: clamp(55px,7vw,100px);
+  font-size: clamp(55px, 7vw, 100px);
   line-height: 1.2;
   letter-spacing: 2px;
   margin-bottom: 25px;
@@ -324,41 +315,28 @@ nav a.active {
 }
 
 /* HERO PHOTO */
-
 .hero-photo {
   position: absolute;
   right: 5%;
   bottom: 0;
-  width: min(43%,480px);
+  width: min(43%, 480px);
   height: 85%;
   object-fit: contain;
   object-position: bottom center;
   z-index: 3;
   mix-blend-mode: screen;
-
   filter:
     drop-shadow(0 0 20px rgba(255,0,0,.25))
     drop-shadow(0 0 50px rgba(120,0,0,.3));
-
   -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 75%,
-    transparent 100%
+    to bottom, black 0%, black 75%, transparent 100%
   );
-
   mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 75%,
-    transparent 100%
+    to bottom, black 0%, black 75%, transparent 100%
   );
 }
 
-/* =========================
-   COMMON SECTIONS
-========================= */
-
+/* COMMON SECTIONS */
 section {
   padding: 100px 8%;
   position: relative;
@@ -372,7 +350,7 @@ section {
 }
 
 .section-title {
-  font-size: clamp(38px,5vw,58px);
+  font-size: clamp(38px, 5vw, 58px);
   letter-spacing: 2px;
   line-height: 1.3;
   margin-bottom: 25px;
@@ -389,10 +367,7 @@ section {
   font-size: 15px;
 }
 
-/* =========================
-   ABOUT
-========================= */
-
+/* ABOUT */
 .about {
   background: #080808;
 }
@@ -415,10 +390,7 @@ section {
   line-height: 1.9;
 }
 
-/* =========================
-   SKILLS
-========================= */
-
+/* SKILLS, SERVICES AND PROJECTS */
 .skills-grid,
 .services-grid,
 .project-grid {
@@ -469,18 +441,12 @@ section {
   line-height: 1.8;
 }
 
-/* =========================
-   SERVICES
-========================= */
-
+/* SERVICES */
 .services {
   background: #080808;
 }
 
-/* =========================
-   PROJECTS
-========================= */
-
+/* PROJECTS */
 .project-card {
   min-height: 180px;
 }
@@ -493,10 +459,7 @@ section {
   margin-bottom: 18px;
 }
 
-/* =========================
-   FREELANCE
-========================= */
-
+/* FREELANCE */
 .freelance {
   text-align: center;
   background:
@@ -511,10 +474,7 @@ section {
   line-height: 1.8;
 }
 
-/* =========================
-   CONTACT
-========================= */
-
+/* CONTACT */
 .contact {
   background: #050505;
 }
@@ -535,10 +495,7 @@ section {
   overflow-wrap: anywhere;
 }
 
-/* =========================
-   FOOTER
-========================= */
-
+/* FOOTER */
 footer {
   padding: 30px 8%;
   text-align: center;
@@ -547,53 +504,40 @@ footer {
   font-size: 13px;
 }
 
-/* =========================
-   ANIMATIONS
-========================= */
-
+/* ANIMATIONS */
 @keyframes fadeUp {
   from {
     opacity: 0;
     transform: translateY(25px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* =========================
-   MOBILE
-========================= */
-
+/* MOBILE */
 @media(max-width:750px) {
-
   header {
-    padding: 16px 5%;
-    flex-direction: column;
-    gap: 14px;
+    padding: 18px 5%;
   }
 
   .logo {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   nav {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    gap: 10px;
   }
 
   nav a {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .hero {
     min-height: 100vh;
     align-items: flex-start;
-    padding: 160px 7% 0;
+    padding: 145px 7% 0;
   }
 
   .hero-content {
@@ -601,7 +545,7 @@ footer {
   }
 
   .hero h1 {
-    font-size: clamp(45px,11vw,65px);
+    font-size: clamp(45px, 11vw, 65px);
     line-height: 1.3;
   }
 
@@ -639,35 +583,32 @@ footer {
 
 @media(max-width:380px) {
   nav {
-    gap: 9px;
+    gap: 7px;
   }
 
   nav a {
-    font-size: 10px;
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 21px;
   }
 }
 
-/* REDUCED MOTION */
-
 @media(prefers-reduced-motion:reduce) {
-  *,
-  *::before,
-  *::after {
+  * {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
   }
 }
-
 </style>
 </head>
 
 <body class="intro-active">
 
-<!-- VIDEO INTRO -->
-
+<!-- CINEMATIC VIDEO INTRO -->
 <div class="intro" id="cinematic-intro">
-
   <video
     id="intro-video"
     autoplay
@@ -682,30 +623,22 @@ footer {
       type="video/mp4"
     >
   </video>
-
 </div>
 
 <!-- HEADER -->
-
 <header>
-
-  <a href="index.html" class="logo">ADNAN.</a>
-
+  <div class="logo">ADNAN.</div>
   <nav>
-    <a href="index.html" class="active">Home</a>
+    <a href="#home">Home</a>
     <a href="about.html">About</a>
     <a href="skills.html">Skills</a>
-    <a href="services.html">Services</a>
     <a href="work.html">Work</a>
     <a href="contact.html">Contact</a>
   </nav>
-
 </header>
 
 <!-- HERO -->
-
 <div class="hero" id="home">
-
   <div class="smoke smoke-one"></div>
   <div class="smoke smoke-two"></div>
   <div class="smoke smoke-three"></div>
@@ -713,10 +646,7 @@ footer {
   <div class="background-name">ADNAN</div>
 
   <div class="hero-content">
-
-    <div class="eyebrow">
-      CREATIVE MIND • DIGITAL WORLD
-    </div>
+    <div class="eyebrow">CREATIVE MIND • DIGITAL WORLD</div>
 
     <h1>
       I'm <span>Adnan</span><br>
@@ -733,29 +663,21 @@ footer {
       <a href="work.html" class="btn">EXPLORE MY WORK</a>
       <a href="contact.html" class="btn btn-secondary">CONTACT ME</a>
     </div>
-
   </div>
 
   <img
-    src="./file_000000008474820883ed947f860ef55f.png"
+    src="./assets/images/file_000000008474820883ed947f860ef55f.png"
     class="hero-photo"
     alt="Adnan Mustafa"
   >
-
 </div>
 
-<!-- ABOUT PREVIEW -->
-
+<!-- ABOUT -->
 <section class="about" id="about">
-
   <div class="about-grid">
-
     <div>
       <div class="section-label">WHO AM I?</div>
-
-      <h2 class="section-title">
-        About <span>Me</span>
-      </h2>
+      <h2 class="section-title">About <span>Me</span></h2>
 
       <p class="section-description">
         Hello! I'm Adnan Mustafa, a creative individual
@@ -763,8 +685,6 @@ footer {
         I enjoy learning new skills, experimenting with ideas
         and creating things that make an impact.
       </p>
-
-      <a href="about.html" class="btn">DISCOVER MORE</a>
     </div>
 
     <div class="about-box">
@@ -775,20 +695,13 @@ footer {
         another opportunity to create something meaningful.
       </p>
     </div>
-
   </div>
-
 </section>
 
-<!-- SKILLS PREVIEW -->
-
+<!-- SKILLS -->
 <section id="skills">
-
   <div class="section-label">WHAT I CAN DO</div>
-
-  <h2 class="section-title">
-    My <span>Skills</span>
-  </h2>
+  <h2 class="section-title">My <span>Skills</span></h2>
 
   <p class="section-description">
     Skills I'm developing and exploring across creative,
@@ -796,7 +709,6 @@ footer {
   </p>
 
   <div class="skills-grid">
-
     <div class="skill-card">
       <span class="skill-number">01 / DESIGN</span>
       <h3>Graphic Design</h3>
@@ -821,24 +733,38 @@ footer {
       <p>Visual storytelling, cinematic edits and engaging content.</p>
     </div>
 
+    <div class="skill-card">
+      <span class="skill-number">05 / MARKETING</span>
+      <h3>Digital Marketing</h3>
+      <p>Exploring branding, promotion and online growth.</p>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-number">06 / CONTENT</span>
+      <h3>Content Creation</h3>
+      <p>Creating interesting and engaging digital content.</p>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-number">07 / FREELANCE</span>
+      <h3>Freelancing</h3>
+      <p>Exploring independent projects and creative collaboration.</p>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-number">08 / CREATIVE THINKING</span>
+      <h3>Creative Problem Solving</h3>
+      <p>Finding fresh ideas and practical solutions to challenges.</p>
+    </div>
   </div>
-
-  <a href="skills.html" class="btn">ALL MY SKILLS</a>
-
 </section>
 
-<!-- SERVICES PREVIEW -->
-
+<!-- SERVICES -->
 <section class="services">
-
   <div class="section-label">WHAT I EXPLORE</div>
-
-  <h2 class="section-title">
-    My <span>Expertise</span>
-  </h2>
+  <h2 class="section-title">My <span>Expertise</span></h2>
 
   <div class="services-grid">
-
     <div class="service-card">
       <h3>Website Creation</h3>
       <p>Creative portfolio and modern website design.</p>
@@ -858,29 +784,19 @@ footer {
       <h3>Brand Promotion</h3>
       <p>Exploring digital branding and promotional content.</p>
     </div>
-
   </div>
-
-  <a href="services.html" class="btn">EXPLORE SERVICES</a>
-
 </section>
 
-<!-- PROJECTS PREVIEW -->
-
+<!-- PROJECTS -->
 <section id="work">
-
   <div class="section-label">MY CREATIVE JOURNEY</div>
-
-  <h2 class="section-title">
-    Selected <span>Work</span>
-  </h2>
+  <h2 class="section-title">Selected <span>Work</span></h2>
 
   <p class="section-description">
     A place to showcase my projects, experiments and creative work.
   </p>
 
   <div class="project-grid">
-
     <div class="project-card">
       <span>PROJECT 01</span>
       <h3>Personal Portfolio</h3>
@@ -898,22 +814,13 @@ footer {
       <h3>Website Design</h3>
       <p>Exploring modern website layouts and user experiences.</p>
     </div>
-
   </div>
-
-  <a href="work.html" class="btn">VIEW ALL PROJECTS</a>
-
 </section>
 
 <!-- FREELANCING -->
-
 <section class="freelance">
-
   <div class="section-label">LET'S BUILD SOMETHING</div>
-
-  <h2 class="section-title">
-    Open to <span>Opportunities.</span>
-  </h2>
+  <h2 class="section-title">Open to <span>Opportunities.</span></h2>
 
   <p>
     Interested in creative collaborations, learning opportunities
@@ -921,18 +828,12 @@ footer {
   </p>
 
   <a href="contact.html" class="btn">LET'S CONNECT</a>
-
 </section>
 
-<!-- CONTACT PREVIEW -->
-
+<!-- CONTACT -->
 <section class="contact" id="contact">
-
   <div class="section-label">GET IN TOUCH</div>
-
-  <h2 class="section-title">
-    Let's <span>Connect.</span>
-  </h2>
+  <h2 class="section-title">Let's <span>Connect.</span></h2>
 
   <p class="section-description">
     Have a project, opportunity or creative idea?
@@ -940,7 +841,6 @@ footer {
   </p>
 
   <div class="contact-info">
-
     <p>
       EMAIL:
       <a href="mailto:mradnanmustafa9@gmail.com">
@@ -950,30 +850,23 @@ footer {
 
     <p>
       PHONE:
-      <a href="tel:+917654418002">
-        +91 7654418002
-      </a>
+      <a href="tel:+917654418002">+91 7654418002</a>
     </p>
-
   </div>
 
-  <a href="contact.html" class="btn">
-    CONTACT ME
+  <a href="mailto:mradnanmustafa9@gmail.com" class="btn">
+    SEND ME AN EMAIL
   </a>
-
 </section>
 
 <!-- FOOTER -->
-
 <footer>
   © 2026 Adnan Mustafa. Built with creativity.
 </footer>
 
-<!-- VIDEO INTRO JAVASCRIPT -->
-
+<!-- INTRO SCRIPT -->
 <script>
 (() => {
-
   const intro = document.getElementById("cinematic-intro");
   const video = document.getElementById("intro-video");
 
@@ -982,50 +875,41 @@ footer {
     return;
   }
 
+  // Already played in this tab
+  try {
+    if (sessionStorage.getItem("adnanIntroPlayed") === "true") {
+      intro.remove();
+      document.body.classList.remove("intro-active");
+      return;
+    }
+  } catch (e) {}
+
   let finished = false;
 
   function finishIntro() {
-
     if (finished) return;
-
     finished = true;
+
+    try {
+      sessionStorage.setItem("adnanIntroPlayed", "true");
+    } catch (e) {}
 
     intro.classList.add("is-leaving");
     document.body.classList.remove("intro-active");
-
     video.pause();
 
     setTimeout(() => {
       intro.remove();
     }, 1300);
-
   }
 
   video.muted = true;
-
-  const playPromise = video.play();
-
-  if (playPromise !== undefined) {
-    playPromise.catch(() => {
-      finishIntro();
-    });
-  }
 
   video.addEventListener("ended", finishIntro);
   video.addEventListener("error", finishIntro);
   video.addEventListener("abort", finishIntro);
 
-  video.addEventListener("stalled", () => {
-    if (video.readyState === 0) {
-      finishIntro();
-    }
-  });
-
-  // Fallback if video does not start
-  video.addEventListener("loadeddata", () => {
-    video.play().catch(finishIntro);
-  });
-
+  video.play().catch(finishIntro);
 })();
 </script>
 
