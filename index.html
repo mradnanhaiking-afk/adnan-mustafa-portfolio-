@@ -288,6 +288,7 @@ nav a.active::after {
 }
 
 /* GIANT NAME */
+
 .hero-name {
   position: absolute;
   left: 50%;
@@ -305,17 +306,12 @@ nav a.active::after {
 
 .hero-name-front {
   z-index: 5;
-  top: calc(
-    42% +
-    (clamp(130px, 25vw, 390px) * .4) +
-    25px -
-    (clamp(13px, 2vw, 24px) * .6)
-  );
+  top: 42%;
 }
 
 .hero-name h1 {
   font-family: var(--heading);
-  font-size: clamp(130px, 25vw, 390px);
+  font-size: clamp(80px, 18vw, 280px);
   line-height: .8;
   letter-spacing: 5px;
   white-space: nowrap;
@@ -333,7 +329,7 @@ nav a.active::after {
   padding-left: 25px;
   color: rgba(255,255,255,.48);
 }
-
+  
 /* CENTER PORTRAIT */
 
 .hero-photo {
