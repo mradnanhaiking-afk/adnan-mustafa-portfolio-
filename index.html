@@ -305,8 +305,9 @@ nav a.active::after {
 }
 
 .hero-name-front {
-  z-index: 6;
-  top: 68%;
+  position: absolute
+  z-index: 5;
+  top: 63%;
 }
 
 .hero-name h1 {
@@ -323,11 +324,12 @@ nav a.active::after {
   display: block;
   margin-top: 0;
   font-family: var(--subheading);
-  font-size: clamp(18px, 2.5vw, 30px);
+  font-size: clamp(12px, 1.6vw, 19px);
   font-weight: 600;
-  letter-spacing: clamp(10px, 2vw, 25px);
-  padding-left: 25px;
-  color: rgba(255,255,255,.8);
+  letter-spacing: clamp(7px, 1.2vw, 15px);
+  padding-left: 15px;
+  color: rgba(255,255,255,.85);
+  white-space: nowrap;
 }
   
 /* CENTER PORTRAIT */
