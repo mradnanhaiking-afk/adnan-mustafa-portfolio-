@@ -146,17 +146,14 @@ RULES:
 
     // GEMINI ERROR
     if (!response.ok) {
+  console.error("GEMINI ERROR:", data);
 
-      console.error("GEMINI ERROR:", {
-        status: response.status,
-        message: data.error?.message
-      });
-
-      return res.status(502).json({
-        error: "AI provider request failed.",
-        status: response.status
-      });
-    }
+  return res.status(502).json({
+    error: "Gemini request failed.",
+    providerStatus: response.status,
+    providerMessage: data.error?.message || "Unknown error"
+  });
+}
 
     // EXTRACT RESPONSE
     const reply = data.candidates?.[0]?.content?.parts
