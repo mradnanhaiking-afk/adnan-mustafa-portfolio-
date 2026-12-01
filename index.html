@@ -1204,7 +1204,25 @@ footer {
   visibility: visible;
   transform: translateY(0) scale(1);
 }
+<div class="chat-sidebar" id="chat-sidebar">
+  <div class="sidebar-top">
+    <h3>Adnan's AI</h3>
+    <button type="button" id="new-chat-btn">+ New chat</button>
+    <input
+      type="search"
+      id="chat-search"
+      placeholder="Search chats..."
+    >
+  </div>
 
+  <div class="chat-history-list" id="chat-history-list">
+    <p class="history-label">Recent</p>
+  </div>
+
+  <div class="sidebar-bottom">
+    <span>Adnan Mustafa</span>
+  </div>
+</div>
 .assistant-header {
   min-height: 75px;
   padding: 14px 16px;
