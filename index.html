@@ -306,11 +306,13 @@ nav a.active::after {
 
 .hero-name-front {
   position: absolute;
-  z-index: 999 !important;
+  z-index: 999;
   top: 63%;
   left: 50%;
   transform: translate(-50%, -50%);
-  isolation: isolate;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
 }
 
 .hero-name h1 {
@@ -1721,20 +1723,16 @@ footer {
   <h1>ADNAN</h1>
 </div>
 
-<img
-  src="./81347-removebg-preview.png"
-  class="hero-photo"
-  alt="Adnan Mustafa"
-  fetchpriority="high"
->
+<img src="./81347-removebg-preview.png"
+     class="hero-photo"
+     alt="Adnan Mustafa">
 
 <div class="hero-name hero-name-front">
   <span>MUSTAFA</span>
 </div>
 
-  <div class="hero-content">
-
-    <div class="eyebrow">CREATIVE MIND / DIGITAL WORLD</div>
+<div class="hero-content">
+  <div class="eyebrow">CREATIVE MIND / DIGITAL WORLD</div>
 
     <h2>
       Building Ideas.<br>
