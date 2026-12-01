@@ -288,17 +288,29 @@ nav a.active::after {
 }
 
 /* GIANT NAME */
-
 .hero-name {
   position: absolute;
-  z-index: 2;
-  top: 42%;
   left: 50%;
   width: 100%;
-  transform: translate(-50%,-50%);
+  transform: translate(-50%, -50%);
   text-align: center;
   pointer-events: none;
   user-select: none;
+}
+
+.hero-name-back {
+  z-index: 2;
+  top: 42%;
+}
+
+.hero-name-front {
+  z-index: 5;
+  top: calc(
+    42% +
+    (clamp(130px, 25vw, 390px) * .4) +
+    25px -
+    (clamp(13px, 2vw, 24px) * .6)
+  );
 }
 
 .hero-name h1 {
@@ -307,15 +319,13 @@ nav a.active::after {
   line-height: .8;
   letter-spacing: 5px;
   white-space: nowrap;
-  color: rgba(255,255,255,.055);
-  text-shadow: none;
-  position: relative;
-  z-index: 1;
+  color: rgba(255,255,255,.105);
+  text-shadow: 0 0 80px rgba(255,0,0,.08);
 }
 
 .hero-name span {
   display: block;
-  margin-top: 25px;
+  margin-top: 0;
   font-family: var(--subheading);
   font-size: clamp(13px, 2vw, 24px);
   font-weight: 600;
@@ -1700,17 +1710,20 @@ footer {
   <div class="smoke smoke-two"></div>
   <div class="smoke smoke-three"></div>
 
-  <div class="hero-name">
-    <h1>ADNAN</h1>
-    <span>MUSTAFA</span>
-  </div>
+<div class="hero-name hero-name-back">
+  <h1>ADNAN</h1>
+</div>
 
-  <img
-    src="./81347-removebg-preview.png"
-    class="hero-photo"
-    alt="Adnan Mustafa"
-    fetchpriority="high"
-  >
+<img
+  src="./81347-removebg-preview.png"
+  class="hero-photo"
+  alt="Adnan Mustafa"
+  fetchpriority="high"
+>
+
+<div class="hero-name hero-name-front">
+  <span>MUSTAFA</span>
+</div>
 
   <div class="hero-content">
 
