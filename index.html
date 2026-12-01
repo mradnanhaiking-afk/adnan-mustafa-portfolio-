@@ -305,9 +305,12 @@ nav a.active::after {
 }
 
 .hero-name-front {
-  position: absolute
-  z-index: 5;
+  position: absolute;
+  z-index: 999 !important;
   top: 63%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
 }
 
 .hero-name h1 {
