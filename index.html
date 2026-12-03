@@ -338,7 +338,11 @@ nav a.active::after {
   z-index: 2;
   top: 42%;
 }
-
+.hero-title {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
 .hero-name-front {
   position: absolute;
   z-index: 4;
@@ -1754,17 +1758,15 @@ footer {
   <div class="smoke smoke-two"></div>
   <div class="smoke smoke-three"></div>
 
-<div class="hero-name hero-name-back">
-  <h1>ADNAN</h1>
-</div>
+<h1 class="hero-title">
+  <span class="hero-name hero-name-back">ADNAN</span>
 
-<img src="./81347-removebg-preview.png"
-     class="hero-photo"
-     alt="Adnan Mustafa">
+  <img src="./81347-removebg-preview.png"
+       class="hero-photo"
+       alt="">
 
-<div class="hero-name hero-name-front">
-  <span>MUSTAFA</span>
-</div>
+  <span class="hero-name hero-name-front">MUSTAFA</span>
+</h1>
 
 <div class="hero-content">
   <div class="eyebrow">CREATIVE MIND / DIGITAL WORLD</div>
