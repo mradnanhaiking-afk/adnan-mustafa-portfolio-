@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adnan-digitals.vercel.app/sitemap.xml
