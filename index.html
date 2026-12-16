@@ -1701,135 +1701,30 @@ footer {
 
 
 
-/* PREMIUM CARD DESIGN — CONTINUOUS MOTION, NOT HOVER TRICKS */
-.about-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.about-highlight,.skill-card,.service-card,.project-card{
- position:relative;isolation:isolate;overflow:hidden;min-width:0;
- border:1px solid rgba(255,255,255,.12);border-radius:5px;
- background:linear-gradient(145deg,#1b1d20 0%,#111315 42%,#090a0c 100%);
- box-shadow:0 1px 0 rgba(255,255,255,.075) inset,0 16px 34px rgba(0,0,0,.34),0 3px 8px rgba(0,0,0,.28);
- transform:translateZ(0);will-change:transform;
- animation:cardFloat 7s ease-in-out infinite;
+/* PORTFOLIO CARDS — TRANSPARENT SURFACE + CONTINUOUS BACKGROUND SMOKE */
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
 }
-.about-highlight:nth-child(2),.skill-card:nth-child(3n+2),.service-card:nth-child(2),.project-card:nth-child(2){animation-delay:-2.1s}
-.about-highlight:nth-child(3),.skill-card:nth-child(3n),.service-card:nth-child(3),.project-card:nth-child(3){animation-delay:-4.2s}
-.about-highlight::before,.skill-card::before,.service-card::before,.project-card::before{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
- background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.055) 48%,transparent 76%);
- transform:translateX(-130%);animation:cardSheen 8s ease-in-out infinite;
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
-.about-highlight::after,.skill-card::after,.service-card::after,.project-card::after{
- content:"";position:absolute;left:0;top:0;bottom:0;width:2px;z-index:1;pointer-events:none;
- background:linear-gradient(180deg,transparent 0%,#e52b35 48%,transparent 100%);
- opacity:.72;transform:translateY(-110%);animation:cardRail 5.5s linear infinite;
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
 }
-@keyframes cardFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
-@keyframes cardSheen{0%,15%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
-@keyframes cardRail{0%{transform:translateY(-110%)}100%{transform:translateY(110%)}}
-
-/* About — numbered editorial statements */
-.about-highlight{min-height:184px;padding:27px 25px 24px;border-top:1px solid rgba(255,255,255,.22)}
-.about-highlight .highlight-number{display:flex;align-items:center;gap:12px;margin:0 0 32px;padding:0;color:#d5a0a2;font-size:9px;letter-spacing:2.1px}
-.about-highlight .highlight-number::before{content:"";width:22px;height:1px;background:#e22d37;box-shadow:0 0 12px rgba(226,45,55,.45)}
-.about-highlight h3{font-size:clamp(17px,1.5vw,21px);letter-spacing:.3px}
-.about-highlight p{max-width:34ch;color:#96999d;font-size:12px;line-height:1.8}
-
-/* Skills — dense technical spec panels */
-.skill-card{min-height:205px;padding:25px 24px 24px;border-color:rgba(255,255,255,.105)}
-.skill-number{display:flex;align-items:center;gap:10px;margin:0 0 34px;color:#d78c91;font-size:9px;letter-spacing:1.9px}
-.skill-number::before{content:"";width:5px;height:5px;background:#ed3942;border-radius:50%;box-shadow:0 0 10px rgba(237,57,66,.7)}
-.skill-card h3{font-size:19px;letter-spacing:-.3px}
-.skill-card p{max-width:31ch;color:#92969a;font-size:12px;line-height:1.75}
-
-/* Services — broad horizontal service panels */
-.service-card{min-height:172px;padding:28px 28px 25px 32px;border-left:1px solid rgba(255,255,255,.2)}
-.service-card h3{display:flex;align-items:center;gap:13px;font-size:19px}
-.service-card h3::before{content:"";flex:0 0 20px;height:1px;background:#e52b35;box-shadow:0 0 10px rgba(229,43,53,.4)}
-.service-card p{max-width:42ch;color:#96999d;font-size:12px;line-height:1.8}
-
-/* Work — taller case-study plates with a large index */
-.project-card{min-height:225px;padding:27px 26px 25px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid rgba(225,45,55,.4)}
-.project-card span{position:absolute;top:25px;left:26px;display:flex;align-items:center;gap:11px;color:#c78e91;font-size:9px;letter-spacing:2.1px}
-.project-card span::after{content:"";width:34px;height:1px;background:#e52b35}
-.project-card h3{font-size:20px;letter-spacing:-.35px}
-.project-card p{max-width:31ch;color:#92969a;font-size:12px;line-height:1.8}
-
-/* No hover lift or pointer tilt: the cards animate on their own. */
-.about-highlight:hover,.skill-card:hover,.service-card:hover,.project-card:hover{
- border-color:rgba(255,255,255,.18);
- box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 19px 38px rgba(0,0,0,.38);
-}
-@media(max-width:850px){
- .about-highlights,.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:560px){
- .about-highlights,.skills-grid,.services-grid,.project-grid{grid-template-columns:1fr}
- .about-highlight,.skill-card,.service-card,.project-card{min-height:unset;padding:23px}
- .skill-card{min-height:168px}.project-card{min-height:190px}
-}
-@media(prefers-reduced-motion:reduce){
- .about-highlight,.skill-card,.service-card,.project-card,.about-highlight::before,.skill-card::before,.service-card::before,.project-card::before,.about-highlight::after,.skill-card::after,.service-card::after,.project-card::after{animation:none!important;transform:none!important}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
-
-/* DISTINCT CONTINUOUS CARD MOTION — independent of hover */
-.about-highlight,.skill-card,.service-card,.project-card{
-  position:relative;isolation:isolate;overflow:hidden;
-  transform:none;
-  transition:border-color .35s ease,box-shadow .35s ease;
-}
-.about-highlight::before,.skill-card::before,.service-card::before,.project-card::before{
-  content:"";position:absolute;inset:-65%;z-index:-1;pointer-events:none;
-  opacity:.7;transform:translate3d(0,0,0);
-}
-.about-highlight>* ,.skill-card>* ,.service-card>* ,.project-card>*{position:relative;z-index:1}
-.about-highlight::before{
-  background:conic-gradient(from 0deg,transparent 0 22%,rgba(255,35,35,.22) 30%,transparent 39% 62%,rgba(255,255,255,.08) 70%,transparent 78%);
-  animation:aboutHalo 13s linear infinite;
-}
-.skill-card::before{
-  inset:0;background:linear-gradient(112deg,transparent 10%,rgba(255,35,35,.17) 42%,rgba(255,255,255,.055) 50%,transparent 61%);
-  background-size:220% 100%;animation:skillScan 6.5s ease-in-out infinite;
-}
-.service-card::before{
-  background:radial-gradient(ellipse at 15% 50%,rgba(255,35,35,.23),transparent 42%),linear-gradient(135deg,transparent 35%,rgba(255,255,255,.07),transparent 70%);
-  animation:servicePulse 8s ease-in-out infinite alternate;
-}
-.project-card::before{
-  inset:0;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.035) 24px 25px),linear-gradient(100deg,transparent 20%,rgba(255,35,35,.2) 48%,transparent 72%);
-  background-size:100% 100%,240% 100%;animation:projectSignal 7.8s linear infinite;
-}
-.about-highlight:nth-child(2)::before{animation-delay:-4.3s}
-.about-highlight:nth-child(3)::before{animation-delay:-8.6s}
-.skill-card:nth-child(2)::before{animation-delay:-2.1s}
-.skill-card:nth-child(3)::before{animation-delay:-4.2s}
-.skill-card:nth-child(4)::before{animation-delay:-1.4s}
-.skill-card:nth-child(5)::before{animation-delay:-3.5s}
-.skill-card:nth-child(6)::before{animation-delay:-5.6s}
-.service-card:nth-child(2)::before{animation-delay:-4s}
-.service-card:nth-child(3)::before{animation-delay:-2s}
-.service-card:nth-child(4)::before{animation-delay:-6s}
-.project-card:nth-child(2)::before{animation-delay:-2.6s}
-.project-card:nth-child(3)::before{animation-delay:-5.2s}
-.about-highlight:hover,.skill-card:hover,.service-card:hover,.project-card:hover{
-  transform:none;border-color:rgba(255,37,37,.55);
-  box-shadow:0 12px 36px rgba(120,0,0,.18);
-}
-@keyframes aboutHalo{to{transform:rotate(360deg)}}
-@keyframes skillScan{0%,100%{background-position:120% 0}50%{background-position:-120% 0}}
-@keyframes servicePulse{0%{transform:translate(-7%,3%) scale(.88);opacity:.35}100%{transform:translate(7%,-3%) scale(1.12);opacity:.85}}
-@keyframes projectSignal{0%{background-position:0 0,130% 0}100%{background-position:0 0,-130% 0}}
-@media(prefers-reduced-motion:reduce){
- .about-highlight::before,.skill-card::before,.service-card::before,.project-card::before{animation:none}
-}
-
-
-
-/* CARD BACKGROUND MOTION — REUSES THE HERO'S RED SMOKE ANIMATION */
+/* The card itself has NO opaque or tinted fill. */
 .about-highlight,
 .skill-card,
 .service-card,
@@ -1837,40 +1732,83 @@ footer {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  min-width: 0;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 5px;
+  background: transparent !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.07) inset,
+              0 12px 30px rgba(0,0,0,.16);
+  transform: none;
+  transition: border-color .3s ease, box-shadow .3s ease;
 }
 
+/* Two animated smoke fields sit BEHIND card text. */
 .about-highlight::before,
 .skill-card::before,
 .service-card::before,
 .project-card::before {
   content: "";
   position: absolute;
-  inset: -42%;
   z-index: 0;
+  inset: -55%;
+  display: block;
   pointer-events: none;
   border-radius: 50%;
-  filter: blur(34px);
-  opacity: .9;
+  opacity: .95;
+  filter: blur(28px);
   background:
-    radial-gradient(ellipse at 28% 42%, rgba(255,35,35,.34) 0%, rgba(141,0,0,.17) 28%, transparent 62%),
-    radial-gradient(ellipse at 76% 68%, rgba(210,0,0,.2) 0%, transparent 52%);
-  animation: smokeMove 10s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 25% 48%,
+      rgba(255,25,38,.72) 0%,
+      rgba(190,0,12,.42) 23%,
+      transparent 55%),
+    radial-gradient(ellipse at 78% 55%,
+      rgba(255,0,0,.48) 0%,
+      rgba(115,0,0,.28) 28%,
+      transparent 58%);
+  animation: cardSmokeDrift 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.about-highlight::after,
+.skill-card::after,
+.service-card::after,
+.project-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -45%;
+  display: block;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: .72;
+  filter: blur(34px);
+  background: radial-gradient(ellipse at 65% 35%,
+    rgba(255,35,45,.48) 0%,
+    rgba(130,0,0,.22) 30%,
+    transparent 62%);
+  animation: cardSmokeDrift 10s ease-in-out -4s infinite alternate-reverse;
+  will-change: transform;
+}
+@keyframes cardSmokeDrift {
+  0%   { transform: translate3d(-16%, 10%, 0) scale(.78) rotate(-8deg); }
+  50%  { transform: translate3d(5%, -8%, 0) scale(1.08) rotate(5deg); }
+  100% { transform: translate3d(22%, 12%, 0) scale(.88) rotate(13deg); }
 }
 
+/* Stagger timing so adjacent cards do not move in sync. */
 .about-highlight:nth-child(2)::before,
 .skill-card:nth-child(3n + 2)::before,
 .service-card:nth-child(2)::before,
-.project-card:nth-child(2)::before {
-  animation-delay: -3s;
-}
-
+.project-card:nth-child(2)::before { animation-delay: -2.3s; }
 .about-highlight:nth-child(3)::before,
 .skill-card:nth-child(3n)::before,
 .service-card:nth-child(3)::before,
-.project-card:nth-child(3)::before {
-  animation-delay: -6s;
-}
+.project-card:nth-child(3)::before { animation-delay: -4.6s; }
+.about-highlight:nth-child(2)::after,
+.skill-card:nth-child(3n + 2)::after,
+.service-card:nth-child(2)::after,
+.project-card:nth-child(2)::after { animation-delay: -6s; }
 
+/* Keep all card copy and labels clearly above the moving background. */
 .about-highlight > *,
 .skill-card > *,
 .service-card > *,
@@ -1879,21 +1817,110 @@ footer {
   z-index: 2;
 }
 
-.about-highlight::after,
-.skill-card::after,
-.service-card::after,
-.project-card::after {
-  display: none;
+/* About — numbered editorial statements */
+.about-highlight {
+  min-height: 184px;
+  padding: 27px 25px 24px;
+  border-top: 1px solid rgba(255,255,255,.22);
+}
+.about-highlight .highlight-number {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 32px;
+  padding: 0;
+  color: #d5a0a2;
+  font-size: 9px;
+  letter-spacing: 2.1px;
+}
+.about-highlight .highlight-number::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: #e22d37;
+  box-shadow: 0 0 12px rgba(226,45,53,.45);
+}
+.about-highlight h3 { font-size: clamp(17px,1.5vw,21px); letter-spacing: .3px; }
+.about-highlight p { max-width: 34ch; color: #96999d; font-size: 12px; line-height: 1.8; }
+
+/* Skills */
+.skill-card { min-height: 205px; padding: 25px 24px 24px; border-color: rgba(255,255,255,.16); }
+.skill-number {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 34px;
+  color: #d78c91;
+  font-size: 9px;
+  letter-spacing: 1.9px;
+}
+.skill-number::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #ed3942;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(237,57,66,.7);
+}
+.skill-card h3 { font-size: 19px; letter-spacing: -.3px; }
+.skill-card p { max-width: 31ch; color: #92969a; font-size: 12px; line-height: 1.75; }
+
+/* Services */
+.service-card { min-height: 172px; padding: 28px 28px 25px 32px; border-left: 1px solid rgba(255,255,255,.2); }
+.service-card h3 { display: flex; align-items: center; gap: 13px; font-size: 19px; }
+.service-card h3::before {
+  content: "";
+  flex: 0 0 20px;
+  height: 1px;
+  background: #e52b35;
+  box-shadow: 0 0 10px rgba(229,43,53,.4);
+}
+.service-card p { max-width: 42ch; color: #96999d; font-size: 12px; line-height: 1.8; }
+
+/* Work */
+.project-card {
+  min-height: 225px;
+  padding: 27px 26px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-bottom: 2px solid rgba(225,45,55,.4);
+}
+.project-card span {
+  position: absolute;
+  top: 25px;
+  left: 26px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #c78e91;
+  font-size: 9px;
+  letter-spacing: 2.1px;
+}
+.project-card span::after { content: ""; width: 34px; height: 1px; background: #e52b35; }
+.project-card h3 { font-size: 20px; letter-spacing: -.35px; }
+.project-card p { max-width: 31ch; color: #92969a; font-size: 12px; line-height: 1.8; }
+
+.about-highlight:hover,
+.skill-card:hover,
+.service-card:hover,
+.project-card:hover {
+  border-color: rgba(255,55,65,.48);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08) inset,
+              0 14px 34px rgba(110,0,0,.16);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-highlight::before,
-  .skill-card::before,
-  .service-card::before,
-  .project-card::before {
-    animation: none !important;
-  }
+@media (max-width: 850px) {
+  .about-highlights, .skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+@media (max-width: 560px) {
+  .about-highlights, .skills-grid, .services-grid, .project-grid { grid-template-columns: 1fr; }
+  .about-highlight, .skill-card, .service-card, .project-card { min-height: unset; padding: 23px; }
+  .skill-card { min-height: 168px; }
+  .project-card { min-height: 190px; }
+}
+
 
 </style>
 </head>
