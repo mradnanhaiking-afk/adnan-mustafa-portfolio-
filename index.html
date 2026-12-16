@@ -818,6 +818,104 @@ section {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* SUBTLE HACKER / TERMINAL DATA LAYER
+   Continuous code-rain texture inside every homepage card. */
+.about-highlight,
+.skill-card,
+.service-card,
+.project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.about-highlight > *,
+.skill-card > *,
+.service-card > *,
+.project-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.about-highlight::before,
+.skill-card::before,
+.service-card::before,
+.project-card::before {
+  content: "010101 001101 101001 010110 110010 001011 101101 010010\\A 101010 110001 001101 011010 100101 010011 110100 001101\\A 001101 101010 010011 110010 001101 101100 010101 110010\\A 110010 010101 101101 001010 110001 010110 101001 001011\\A 010110 101001 110010 001101 011010 100101 010011 110100\\A 101101 001011 010110 110010 001101 101010 010011 110010\\A 001011 110100 010101 101001 011010 110010 001101 101100";
+  position: absolute;
+  z-index: 0;
+  inset: -55% -15%;
+  display: block;
+  overflow: hidden;
+  color: rgba(255, 45, 45, .7);
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 2.1;
+  letter-spacing: 3px;
+  white-space: pre;
+  pointer-events: none;
+  opacity: .15;
+  text-shadow: 0 0 8px rgba(255, 20, 20, .55);
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  animation: terminalRain 18s linear infinite;
+}
+
+.skill-card::before {
+  content: "const portfolio = true;\\A function create() { }\\A 01001010 10100101 00110110\\A npm run build --production\\A export default App;\\A 11001010 00110101 10100110\\A GSAP.timeline({ repeat: -1 });\\A 01010101 11001010 00101101";
+  color: rgba(255, 45, 45, .76);
+  opacity: .13;
+  animation-duration: 22s;
+}
+
+.service-card::before {
+  content: "SYSTEM / SERVICES\\A > design.interface()\\A > build.experience()\\A 010101 110010 001101\\A STATUS: PROCESSING...\\A > optimize.motion()\\A 101001 010110 110010\\A ACCESS / CREATIVE_MODE";
+  color: rgba(255, 70, 70, .72);
+  opacity: .12;
+  animation-duration: 25s;
+}
+
+.project-card::before {
+  content: "01  PROJECT_INIT\\A 10  RENDER_SEQUENCE\\A 11  ASSET_PIPELINE\\A 00  DEPLOYMENT_READY\\A 10110110 00101101 11001010\\A git commit -m 'build'\\A 01010110 11001001 00110101";
+  color: rgba(255, 35, 35, .8);
+  opacity: .14;
+  animation-duration: 20s;
+}
+
+.about-highlight::before {
+  animation-duration: 23s;
+  opacity: .10;
+}
+
+.about-highlight:nth-child(2)::before,
+.skill-card:nth-child(2)::before,
+.service-card:nth-child(2)::before,
+.project-card:nth-child(2)::before {
+  animation-delay: -7s;
+}
+
+.about-highlight:nth-child(3)::before,
+.skill-card:nth-child(3)::before,
+.service-card:nth-child(3)::before,
+.project-card:nth-child(3)::before {
+  animation-delay: -13s;
+}
+
+@keyframes terminalRain {
+  from { transform: translate3d(0, -8%, 0); }
+  to   { transform: translate3d(0, 8%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-highlight::before,
+  .skill-card::before,
+  .service-card::before,
+  .project-card::before {
+    animation: none;
+  }
+}
+
 /* SKILLS / SERVICES / PROJECTS */
 
 .skills-grid,
