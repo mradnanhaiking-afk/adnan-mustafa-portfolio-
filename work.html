@@ -676,6 +676,24 @@ footer {
     transition: none !important;
   }
 }
+
+/* SHARED SITE NAVIGATION — MATCH HOME / SERVICES */
+header{position:fixed;top:0;left:0;width:100%;padding:20px 8%;display:flex;align-items:center;justify-content:space-between;z-index:1000;background:rgba(5,5,5,.72);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.055);transition:.3s ease}
+header .logo{font-size:27px;letter-spacing:3px;color:var(--red);font-weight:normal}
+header nav{display:flex;align-items:center;gap:27px}
+header nav a{position:relative;color:#aaa;font-family:var(--subheading);font-size:12px;font-weight:600;letter-spacing:.7px;padding:10px 0;transition:.3s}
+header nav a::after{content:"";position:absolute;bottom:2px;left:0;width:0;height:2px;background:var(--red);box-shadow:0 0 12px var(--red);transition:width .3s ease}
+header nav a:hover,header nav a.active{color:#fff}
+header nav a:hover::after,header nav a.active::after{width:100%}
+header .menu-btn{display:none;width:42px;height:42px;border:1px solid rgba(255,37,37,.4);background:rgba(255,37,37,.08);color:#fff;font-size:22px;cursor:pointer;border-radius:8px}
+@media(max-width:850px){
+ header{padding:15px 6%}
+ header .menu-btn{display:grid;place-items:center}
+ header nav{position:absolute;top:100%;left:0;width:100%;padding:15px 7% 25px;background:rgba(5,5,5,.97);border-bottom:1px solid rgba(255,37,37,.25);display:flex;flex-direction:column;align-items:stretch;gap:5px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility .25s ease}
+ header nav.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+ header nav a{font-size:12px;padding:12px 0}
+}
+
 </style>
 </head>
 
@@ -688,15 +706,15 @@ footer {
 
 <header>
   <a href="index.html" class="logo">ADNAN.</a>
-
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="skills.html">Skills</a>
-    <a href="services.html">Services</a>
-    <a href="work.html" class="active">Work</a>
-    <a href="contact.html">Contact</a>
+  <nav id="main-navigation">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="skills.html">SKILLS</a>
+    <a href="services.html">SERVICES</a>
+    <a href="work.html" class="active">WORK</a>
+    <a href="contact.html">CONTACT</a>
   </nav>
+  <button class="menu-btn" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" type="button">☰</button>
 </header>
 
 <!-- HERO -->
@@ -1089,6 +1107,25 @@ filterButtons.forEach(button => {
 
   });
 });
+</script>
+
+
+<script>
+(() => {
+ const button=document.getElementById("menu-toggle");
+ const nav=document.getElementById("main-navigation");
+ if(!button||!nav)return;
+ button.addEventListener("click",()=>{
+  const open=nav.classList.toggle("show");
+  button.setAttribute("aria-expanded",String(open));
+  button.textContent=open?"×":"☰";
+ });
+ nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  nav.classList.remove("show");
+  button.setAttribute("aria-expanded","false");
+  button.textContent="☰";
+ }));
+})();
 </script>
 
 </body>
