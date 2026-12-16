@@ -59,6 +59,7 @@
     }
     :root {
       --red: #ff2525;
+      --red-glow: rgba(255, 37, 37, 0.55);
       --dark: #050505;
       --muted: #a5a5a5;
       --heading: "Blanka", sans-serif;
@@ -1237,7 +1238,7 @@
     }
 
     /* =====================================================
-       PREMIUM GLASS CARDS + REFINED BINARY
+       BINARY CANVAS + PREMIUM GLASS CARDS (REWRITTEN)
        ===================================================== */
 
     #binary-canvas {
@@ -1247,7 +1248,7 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.11;
+      opacity: 0.22;
     }
 
     header, .hero, section, footer,
@@ -1260,7 +1261,7 @@
     .assistant-launcher { z-index: 5000; }
     .assistant-window { z-index: 5001; }
 
-    /* ---------- PREMIUM GLASS ---------- */
+    /* ---------- PREMIUM GLASS CARDS ---------- */
     .about-highlight,
     .skill-card,
     .service-card,
@@ -1269,24 +1270,31 @@
       isolation: isolate;
       overflow: hidden;
       min-width: 0;
-      background: rgba(255, 255, 255, 0.025);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.045) 0%,
+        rgba(255, 255, 255, 0.018) 50%,
+        rgba(255, 255, 255, 0.01) 100%
+      );
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
       box-shadow:
-        0 2px 4px rgba(0, 0, 0, 0.18),
-        0 12px 40px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 8px 24px rgba(0, 0, 0, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04);
       transition: 
-        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
         border-color 0.4s ease,
-        box-shadow 0.5s ease,
+        box-shadow 0.55s ease,
         background 0.4s ease;
+      will-change: transform;
     }
 
-    /* Top light reflection */
+    /* Top specular highlight */
     .about-highlight::before,
     .skill-card::before,
     .service-card::before,
@@ -1294,18 +1302,20 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 8%;
-      right: 8%;
+      left: 6%;
+      right: 6%;
       height: 1px;
       background: linear-gradient(90deg, 
         transparent 0%, 
-        rgba(255,255,255,0.45) 50%, 
+        rgba(255,255,255,0.55) 35%,
+        rgba(255,255,255,0.7) 50%,
+        rgba(255,255,255,0.55) 65%,
         transparent 100%);
       z-index: 4;
       pointer-events: none;
     }
 
-    /* Soft red inner glow on hover */
+    /* Soft red radial glow following mouse */
     .about-highlight::after,
     .skill-card::after,
     .service-card::after,
@@ -1313,14 +1323,14 @@
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 20px;
       background: radial-gradient(
-        600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 40, 50, 0.08),
-        transparent 40%
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 45, 55, 0.12),
+        transparent 42%
       );
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
       z-index: 1;
       pointer-events: none;
     }
@@ -1329,15 +1339,21 @@
     .skill-card:hover,
     .service-card:hover,
     .project-card:hover {
-      transform: translateY(-9px);
-      border-color: rgba(255, 55, 65, 0.38);
-      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-10px) scale(1.015);
+      border-color: rgba(255, 55, 65, 0.45);
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(255, 255, 255, 0.015) 100%
+      );
       box-shadow:
-        0 4px 8px rgba(0, 0, 0, 0.2),
-        0 20px 50px rgba(80, 0, 10, 0.28),
-        0 0 0 1px rgba(255, 40, 55, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        0 18px 45px rgba(90, 0, 12, 0.35),
+        0 0 0 1px rgba(255, 40, 55, 0.18),
+        0 0 40px rgba(255, 30, 40, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
     }
 
     .about-highlight:hover::after,
@@ -1355,41 +1371,44 @@
       z-index: 3;
     }
 
-    /* ---------- ABOUT ---------- */
+    /* ---------- ABOUT HIGHLIGHTS ---------- */
     .about-highlights {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
     .about-highlight {
-      min-height: 195px;
-      padding: 30px 26px 28px;
+      min-height: 200px;
+      padding: 32px 28px 30px;
     }
     .about-highlight .highlight-number {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin: 0 0 28px;
-      color: #b89093;
-      font-size: 9px;
-      letter-spacing: 2.2px;
+      margin: 0 0 26px;
+      color: #c49a9e;
+      font-size: 10px;
+      letter-spacing: 2.4px;
       font-weight: 600;
+      font-family: var(--subheading);
     }
     .about-highlight .highlight-number::before {
       content: "";
-      width: 18px;
+      width: 20px;
       height: 1px;
       background: #e22d37;
+      box-shadow: 0 0 8px rgba(226, 45, 55, 0.6);
     }
     .about-highlight h3 {
-      font-size: clamp(17px, 1.5vw, 20px);
-      letter-spacing: 0.2px;
-      margin-bottom: 11px;
+      font-size: clamp(17px, 1.5vw, 21px);
+      letter-spacing: 0.15px;
+      margin-bottom: 12px;
+      color: #f2f2f2;
     }
     .about-highlight p {
-      color: #8c9096;
-      font-size: 13px;
-      line-height: 1.7;
+      color: #8e9298;
+      font-size: 13.5px;
+      line-height: 1.75;
       max-width: 32ch;
     }
 
@@ -1397,39 +1416,41 @@
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
     .skill-card {
-      min-height: 215px;
-      padding: 28px 26px 26px;
+      min-height: 220px;
+      padding: 30px 28px 28px;
     }
     .skill-number {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 0 0 30px;
-      color: #b88a8e;
-      font-size: 9px;
-      letter-spacing: 2px;
+      gap: 11px;
+      margin: 0 0 28px;
+      color: #c09094;
+      font-size: 10px;
+      letter-spacing: 2.2px;
       font-weight: 600;
+      font-family: var(--subheading);
     }
     .skill-number::before {
       content: "";
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       background: #ed3942;
       border-radius: 50%;
-      box-shadow: 0 0 8px rgba(237, 57, 66, 0.6);
+      box-shadow: 0 0 10px rgba(237, 57, 66, 0.7);
     }
     .skill-card h3 {
-      font-size: 18.5px;
-      letter-spacing: -0.2px;
-      margin-bottom: 11px;
+      font-size: 19px;
+      letter-spacing: -0.15px;
+      margin-bottom: 12px;
+      color: #f0f0f0;
     }
     .skill-card p {
-      color: #878b91;
-      font-size: 13px;
-      line-height: 1.7;
+      color: #898d93;
+      font-size: 13.5px;
+      line-height: 1.75;
       max-width: 28ch;
     }
 
@@ -1437,76 +1458,81 @@
     .services-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
     .service-card {
-      min-height: 180px;
-      padding: 32px 30px 28px 32px;
+      min-height: 185px;
+      padding: 34px 32px 30px 34px;
     }
     .service-card h3 {
       display: flex;
       align-items: center;
       gap: 14px;
-      font-size: 18.5px;
+      font-size: 19px;
       margin-bottom: 14px;
+      color: #f0f0f0;
     }
     .service-card h3::before {
       content: "";
-      flex: 0 0 16px;
+      flex: 0 0 18px;
       height: 1px;
       background: #e52b35;
+      box-shadow: 0 0 8px rgba(229, 43, 53, 0.5);
     }
     .service-card p {
-      color: #8c9096;
-      font-size: 13px;
-      line-height: 1.7;
-      max-width: 40ch;
+      color: #8e9298;
+      font-size: 13.5px;
+      line-height: 1.75;
+      max-width: 42ch;
     }
 
     /* ---------- PROJECTS ---------- */
     .project-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
     .project-card {
-      min-height: 235px;
-      padding: 28px 26px 28px;
+      min-height: 245px;
+      padding: 30px 28px 30px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
     }
     .project-card span {
       position: absolute;
-      top: 26px;
-      left: 26px;
+      top: 28px;
+      left: 28px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      color: #b08a8d;
-      font-size: 9px;
-      letter-spacing: 2.1px;
+      gap: 11px;
+      color: #b88a8e;
+      font-size: 10px;
+      letter-spacing: 2.3px;
       font-weight: 600;
+      font-family: var(--subheading);
     }
     .project-card span::after {
       content: "";
-      width: 28px;
+      width: 30px;
       height: 1px;
       background: #e52b35;
+      box-shadow: 0 0 8px rgba(229, 43, 53, 0.5);
     }
     .project-card h3 {
-      font-size: 19.5px;
-      letter-spacing: -0.3px;
-      margin-bottom: 11px;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+      margin-bottom: 12px;
+      color: #f0f0f0;
     }
     .project-card p {
-      color: #878b91;
-      font-size: 13px;
-      line-height: 1.7;
+      color: #898d93;
+      font-size: 13.5px;
+      line-height: 1.75;
       max-width: 28ch;
     }
 
-    /* Responsive */
+    /* Responsive cards */
     @media (max-width: 850px) {
       .about-highlights,
       .skills-grid {
@@ -1528,10 +1554,10 @@
       .service-card,
       .project-card {
         min-height: unset;
-        padding: 24px;
+        padding: 26px;
       }
-      .skill-card { min-height: 175px; }
-      .project-card { min-height: 200px; }
+      .skill-card { min-height: 180px; }
+      .project-card { min-height: 210px; }
     }
   </style>
 </head>
@@ -1566,13 +1592,6 @@
       <div class="smoke smoke-one" aria-hidden="true"></div>
       <div class="smoke smoke-two" aria-hidden="true"></div>
       <div class="smoke smoke-three" aria-hidden="true"></div>
-      <div class="hero-atmosphere" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-orbit hero-orbit-one"></div>
-        <div class="hero-orbit hero-orbit-two"></div>
-        <div class="hero-light-sweep"></div>
-        <div class="hero-particles"></div>
-      </div>
       <div class="hero-name hero-name-back">
         <h1>ADNAN</h1>
       </div>
@@ -1872,41 +1891,78 @@
   </div>
 
   <script>
-    /* Binary Rain - very quiet */
+    /* ========== FUTURISTIC BINARY RAIN ========== */
     (() => {
       const canvas = document.getElementById("binary-canvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-      let width, height, columns, drops;
+      let width, height, columns, drops, speeds, chars;
+
+      const CHAR_SET = "01";
+      const FONT_SIZE = 15;
+      const COLUMN_GAP = 18;
 
       function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-        columns = Math.floor(width / 22);
-        drops = Array.from({ length: columns }, () => Math.random() * -50);
+        columns = Math.floor(width / COLUMN_GAP);
+        drops = new Array(columns).fill(0).map(() => Math.random() * -80);
+        speeds = new Array(columns).fill(0).map(() => 0.35 + Math.random() * 0.55);
+        chars = new Array(columns).fill(0).map(() => CHAR_SET[Math.random() > 0.5 ? 1 : 0]);
       }
 
       function draw() {
-        ctx.fillStyle = "rgba(5, 5, 5, 0.065)";
+        // Trails: darker fade for denser matrix feel
+        ctx.fillStyle = "rgba(5, 5, 5, 0.085)";
         ctx.fillRect(0, 0, width, height);
-        ctx.font = "13px monospace";
 
-        for (let i = 0; i < drops.length; i++) {
-          const text = Math.random() > 0.5 ? "1" : "0";
-          const x = i * 22;
-          const y = drops[i] * 16;
-          const alpha = 0.12 + Math.random() * 0.18;
-          ctx.fillStyle = `rgba(255, 48, 58, ${alpha})`;
-          ctx.fillText(text, x, y);
+        ctx.font = `${FONT_SIZE}px "Courier New", monospace`;
+        ctx.textAlign = "center";
 
-          if (y > height && Math.random() > 0.988) drops[i] = 0;
-          drops[i] += 0.45 + Math.random() * 0.3;
+        for (let i = 0; i < columns; i++) {
+          const x = i * COLUMN_GAP + COLUMN_GAP / 2;
+          const y = drops[i] * FONT_SIZE;
+
+          // Head of the stream (brighter)
+          const headAlpha = 0.55 + Math.random() * 0.35;
+          ctx.fillStyle = `rgba(255, 55, 65, ${headAlpha})`;
+          ctx.shadowColor = "rgba(255, 40, 50, 0.7)";
+          ctx.shadowBlur = 8;
+          ctx.fillText(chars[i], x, y);
+
+          // Occasional brighter flash
+          if (Math.random() > 0.985) {
+            ctx.fillStyle = "rgba(255, 180, 185, 0.9)";
+            ctx.shadowBlur = 14;
+            ctx.fillText(chars[i], x, y);
+          }
+
+          ctx.shadowBlur = 0;
+
+          // Advance
+          drops[i] += speeds[i];
+
+          // Reset + new char when off screen
+          if (y > height + 40) {
+            if (Math.random() > 0.975) {
+              drops[i] = Math.random() * -30;
+              speeds[i] = 0.35 + Math.random() * 0.55;
+              chars[i] = CHAR_SET[Math.random() > 0.5 ? 1 : 0];
+            }
+          }
+
+          // Randomly change character mid-stream
+          if (Math.random() > 0.97) {
+            chars[i] = CHAR_SET[Math.random() > 0.5 ? 1 : 0];
+          }
         }
+
+        requestAnimationFrame(draw);
       }
 
       resize();
       window.addEventListener("resize", resize);
-      setInterval(draw, 55);
+      requestAnimationFrame(draw);
     })();
 
     /* Mouse glow on cards */
