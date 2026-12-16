@@ -1700,9 +1700,9 @@ footer {
 }
 
 /* =====================================
-   CARD MATERIAL & DEPTH REFINEMENT
-   Restrained surfaces, softened corners,
-   natural elevation — no generic glass UI.
+   PREMIUM DEVELOPER CARD SYSTEM
+   Architectural edges, quiet contrast,
+   believable elevation and restrained accent.
 ===================================== */
 
 .about-highlight,
@@ -1712,20 +1712,19 @@ footer {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 13px;
-  border: 1px solid rgba(255,255,255,.085);
-  background:
-    linear-gradient(155deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.018) 42%, rgba(0,0,0,.08) 100%),
-    #0d0d0e;
+  border-radius: 8px;
+  border: 1px solid rgba(220,228,238,.105);
+  background: linear-gradient(180deg, #121416 0%, #0b0c0e 100%);
   box-shadow:
-    0 1px 0 rgba(255,255,255,.035) inset,
-    0 10px 24px rgba(0,0,0,.28),
-    0 2px 5px rgba(0,0,0,.22);
+    0 1px 0 rgba(255,255,255,.055) inset,
+    0 2px 4px rgba(0,0,0,.32),
+    0 12px 28px rgba(0,0,0,.24),
+    0 28px 52px rgba(0,0,0,.12);
   transition:
-    transform .38s cubic-bezier(.2,.7,.2,1),
-    border-color .38s ease,
-    background .38s ease,
-    box-shadow .38s ease;
+    transform .32s cubic-bezier(.2,.75,.25,1),
+    border-color .32s ease,
+    box-shadow .32s ease,
+    background .32s ease;
 }
 
 .about-highlight::before,
@@ -1735,26 +1734,38 @@ footer {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.22),
+    rgba(255,255,255,.055) 48%,
+    transparent 100%);
   pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255,255,255,.055), transparent 34%);
-  opacity: .8;
 }
 
 .about-highlight:hover,
 .skill-card:hover,
 .service-card:hover,
 .project-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255,37,37,.32);
-  background:
-    linear-gradient(155deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 48%, rgba(65,0,0,.12)),
-    #101011;
+  transform: translateY(-4px);
+  border-color: rgba(225,232,242,.22);
+  background: linear-gradient(180deg, #17191c 0%, #0d0e10 100%);
   box-shadow:
-    0 1px 0 rgba(255,255,255,.055) inset,
-    0 18px 38px rgba(0,0,0,.42),
-    0 7px 18px rgba(120,0,0,.13);
+    0 1px 0 rgba(255,255,255,.075) inset,
+    0 3px 7px rgba(0,0,0,.34),
+    0 18px 38px rgba(0,0,0,.38),
+    0 30px 60px rgba(0,0,0,.16);
+}
+
+/* Red stays an intentional detail, not a full-card glow. */
+.about-highlight:hover {
+  border-color: rgba(255,55,55,.3);
+}
+
+.skill-card:hover,
+.service-card:hover,
+.project-card:hover {
+  border-top-color: rgba(255,55,55,.48);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1764,6 +1775,7 @@ footer {
   .project-card {
     transition: none;
   }
+
   .about-highlight:hover,
   .skill-card:hover,
   .service-card:hover,
