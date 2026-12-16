@@ -1248,7 +1248,7 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.22;
+      opacity: 0.58;
     }
 
     header, .hero, section, footer,
@@ -1891,49 +1891,62 @@
   </div>
 
   <script>
-    /* ========== FUTURISTIC BINARY RAIN ========== */
+    /* ========== BOLD BINARY RAIN ========== */
     (() => {
       const canvas = document.getElementById("binary-canvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-      let width, height, columns, drops, speeds, chars;
+      let width, height, columns, drops, speeds, chars, trails;
 
       const CHAR_SET = "01";
-      const FONT_SIZE = 15;
-      const COLUMN_GAP = 18;
+      const FONT_SIZE = 17;
+      const COLUMN_GAP = 14; // denser
 
       function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-        columns = Math.floor(width / COLUMN_GAP);
-        drops = new Array(columns).fill(0).map(() => Math.random() * -80);
-        speeds = new Array(columns).fill(0).map(() => 0.35 + Math.random() * 0.55);
+        columns = Math.floor(width / COLUMN_GAP) + 1;
+        drops = new Array(columns).fill(0).map(() => Math.random() * -100);
+        speeds = new Array(columns).fill(0).map(() => 0.55 + Math.random() * 0.9);
         chars = new Array(columns).fill(0).map(() => CHAR_SET[Math.random() > 0.5 ? 1 : 0]);
+        trails = new Array(columns).fill(0).map(() => 8 + Math.floor(Math.random() * 14));
       }
 
       function draw() {
-        // Trails: darker fade for denser matrix feel
-        ctx.fillStyle = "rgba(5, 5, 5, 0.085)";
+        // Stronger trail persistence
+        ctx.fillStyle = "rgba(5, 5, 5, 0.065)";
         ctx.fillRect(0, 0, width, height);
 
-        ctx.font = `${FONT_SIZE}px "Courier New", monospace`;
+        ctx.font = `bold ${FONT_SIZE}px "Courier New", monospace`;
         ctx.textAlign = "center";
 
         for (let i = 0; i < columns; i++) {
           const x = i * COLUMN_GAP + COLUMN_GAP / 2;
           const y = drops[i] * FONT_SIZE;
+          const trailLen = trails[i];
 
-          // Head of the stream (brighter)
-          const headAlpha = 0.55 + Math.random() * 0.35;
-          ctx.fillStyle = `rgba(255, 55, 65, ${headAlpha})`;
-          ctx.shadowColor = "rgba(255, 40, 50, 0.7)";
-          ctx.shadowBlur = 8;
+          // Draw trail (fading behind head)
+          for (let t = 0; t < trailLen; t++) {
+            const ty = y - t * FONT_SIZE;
+            if (ty < -20) continue;
+            const fade = 1 - (t / trailLen);
+            const alpha = fade * (0.25 + Math.random() * 0.15);
+            ctx.fillStyle = `rgba(255, 40, 55, ${alpha})`;
+            ctx.shadowBlur = 0;
+            ctx.fillText(chars[i], x, ty);
+          }
+
+          // Bold head — high opacity + strong glow
+          const headAlpha = 0.85 + Math.random() * 0.15;
+          ctx.fillStyle = `rgba(255, 70, 80, ${headAlpha})`;
+          ctx.shadowColor = "rgba(255, 30, 45, 0.95)";
+          ctx.shadowBlur = 16;
           ctx.fillText(chars[i], x, y);
 
-          // Occasional brighter flash
-          if (Math.random() > 0.985) {
-            ctx.fillStyle = "rgba(255, 180, 185, 0.9)";
-            ctx.shadowBlur = 14;
+          // Occasional white-hot flash
+          if (Math.random() > 0.97) {
+            ctx.fillStyle = "rgba(255, 210, 215, 1)";
+            ctx.shadowBlur = 22;
             ctx.fillText(chars[i], x, y);
           }
 
@@ -1942,17 +1955,18 @@
           // Advance
           drops[i] += speeds[i];
 
-          // Reset + new char when off screen
-          if (y > height + 40) {
-            if (Math.random() > 0.975) {
-              drops[i] = Math.random() * -30;
-              speeds[i] = 0.35 + Math.random() * 0.55;
+          // Reset
+          if (y > height + 60) {
+            if (Math.random() > 0.96) {
+              drops[i] = Math.random() * -40;
+              speeds[i] = 0.55 + Math.random() * 0.9;
               chars[i] = CHAR_SET[Math.random() > 0.5 ? 1 : 0];
+              trails[i] = 8 + Math.floor(Math.random() * 14);
             }
           }
 
-          // Randomly change character mid-stream
-          if (Math.random() > 0.97) {
+          // Flip character
+          if (Math.random() > 0.94) {
             chars[i] = CHAR_SET[Math.random() > 0.5 ? 1 : 0];
           }
         }
