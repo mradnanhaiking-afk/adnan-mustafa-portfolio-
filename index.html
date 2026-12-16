@@ -1698,6 +1698,80 @@ footer {
     transition: none;
   }
 }
+
+/* =====================================
+   CARD MATERIAL & DEPTH REFINEMENT
+   Restrained surfaces, softened corners,
+   natural elevation — no generic glass UI.
+===================================== */
+
+.about-highlight,
+.skill-card,
+.service-card,
+.project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.085);
+  background:
+    linear-gradient(155deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.018) 42%, rgba(0,0,0,.08) 100%),
+    #0d0d0e;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.035) inset,
+    0 10px 24px rgba(0,0,0,.28),
+    0 2px 5px rgba(0,0,0,.22);
+  transition:
+    transform .38s cubic-bezier(.2,.7,.2,1),
+    border-color .38s ease,
+    background .38s ease,
+    box-shadow .38s ease;
+}
+
+.about-highlight::before,
+.skill-card::before,
+.service-card::before,
+.project-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.055), transparent 34%);
+  opacity: .8;
+}
+
+.about-highlight:hover,
+.skill-card:hover,
+.service-card:hover,
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,37,37,.32);
+  background:
+    linear-gradient(155deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 48%, rgba(65,0,0,.12)),
+    #101011;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.055) inset,
+    0 18px 38px rgba(0,0,0,.42),
+    0 7px 18px rgba(120,0,0,.13);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-highlight,
+  .skill-card,
+  .service-card,
+  .project-card {
+    transition: none;
+  }
+  .about-highlight:hover,
+  .skill-card:hover,
+  .service-card:hover,
+  .project-card:hover {
+    transform: none;
+  }
+}
+
 </style>
 </head>
 
