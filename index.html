@@ -241,6 +241,14 @@
       background: linear-gradient(to bottom, transparent, #050505);
     }
 
+    /* Background animation controls: paused by default, resumable without resetting. */
+    .smoke {
+      animation-play-state: paused !important;
+    }
+    #binary-canvas {
+      /* Keep the canvas visible so its exact frame is preserved while paused. */
+    }
+
     /* SMOKE */
     .smoke {
       position: absolute;
@@ -1916,6 +1924,8 @@
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       let width, height, columns, drops, speeds, chars, trails;
+      let animationRunning = false;
+      let animationFrameId = null;
 
       const CHAR_SET = "01";
       const FONT_SIZE = 17;
@@ -1990,12 +2000,31 @@
           }
         }
 
-        requestAnimationFrame(draw);
+        if (animationRunning) animationFrameId = requestAnimationFrame(draw);
+      }
+
+      function start() {
+        if (animationRunning) return;
+        animationRunning = true;
+        animationFrameId = requestAnimationFrame(draw);
+        document.querySelectorAll(".smoke").forEach(el => {
+          el.style.animationPlayState = "running";
+        });
+      }
+
+      function stop() {
+        animationRunning = false;
+        if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+        document.querySelectorAll(".smoke").forEach(el => {
+          el.style.animationPlayState = "paused";
+        });
       }
 
       resize();
       window.addEventListener("resize", resize);
-      requestAnimationFrame(draw);
+      window.portfolioBackgroundAnimation = { start, stop };
+      stop();
     })();
 
     /* Mouse glow on cards */
