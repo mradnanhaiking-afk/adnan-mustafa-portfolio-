@@ -1784,6 +1784,241 @@ footer {
   }
 }
 
+
+
+/* =========================================
+   EDITORIAL CARD FINISH + HERO ATMOSPHERE
+   Quiet material, precise geometry, no neon.
+========================================= */
+
+/* Card surfaces: restrained, tactile and consistent. */
+.about-highlight,
+.skill-card,
+.service-card,
+.project-card {
+  --card-edge: rgba(255,255,255,.105);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--card-edge);
+  border-radius: 5px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.035), transparent 42%),
+    #0d0f11;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.045) inset,
+    0 10px 24px rgba(0,0,0,.22),
+    0 24px 42px rgba(0,0,0,.14);
+  transition:
+    transform .35s cubic-bezier(.2,.7,.2,1),
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease;
+}
+
+.about-highlight::before,
+.skill-card::before,
+.service-card::before,
+.project-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 1px;
+  background: rgba(255,255,255,.42);
+  transition: width .35s ease, background .35s ease;
+}
+
+.about-highlight::after,
+.skill-card::after,
+.service-card::after,
+.project-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42px;
+  height: 1px;
+  background: rgba(255,255,255,.10);
+  pointer-events: none;
+}
+
+.about-highlight:hover,
+.skill-card:hover,
+.service-card:hover,
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,.22);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.055), transparent 48%),
+    #111417;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.07) inset,
+    0 16px 30px rgba(0,0,0,.34),
+    0 28px 48px rgba(0,0,0,.18);
+}
+
+.about-highlight:hover::before,
+.skill-card:hover::before,
+.service-card:hover::before,
+.project-card:hover::before {
+  width: 72px;
+  background: var(--red);
+}
+
+/* Remove the old loud red hover treatment. */
+.about-highlight:hover {
+  border-color: rgba(255,255,255,.22);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.055), transparent 48%),
+    #111417;
+}
+.skill-card:hover,
+.service-card:hover,
+.project-card:hover {
+  border-top-color: rgba(255,255,255,.22);
+}
+
+/* A restrained animated environment behind the hero portrait. */
+.hero-atmosphere {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .78;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: -18% -10% -10%;
+  opacity: .19;
+  background-image:
+    linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px);
+  background-size: 74px 74px;
+  transform: perspective(700px) rotateX(62deg) scale(1.55);
+  transform-origin: center 78%;
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 45%, transparent 95%);
+  animation: gridDrift 28s linear infinite;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: min(62vw, 760px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 48%;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 50%;
+  transform: translate(-50%,-50%) rotate(-24deg) scaleY(.34);
+  box-shadow: 0 0 70px rgba(255,20,20,.035);
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,50,50,.13);
+  border-radius: 50%;
+  inset: 11%;
+}
+
+.hero-orbit::after {
+  inset: 23%;
+  border-color: rgba(255,255,255,.055);
+}
+
+.hero-orbit-one {
+  animation: orbitTurn 34s linear infinite;
+}
+
+.hero-orbit-two {
+  width: min(78vw, 960px);
+  border-color: rgba(255,255,255,.045);
+  transform: translate(-50%,-50%) rotate(18deg) scaleY(.31);
+  animation: orbitTurnReverse 48s linear infinite;
+}
+
+.hero-orbit-two::before {
+  border-color: rgba(255,255,255,.045);
+}
+
+.hero-light-sweep {
+  position: absolute;
+  top: -30%;
+  left: -35%;
+  width: 28%;
+  height: 160%;
+  opacity: 0;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.045), transparent);
+  filter: blur(18px);
+  animation: lightSweep 13s ease-in-out infinite;
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  opacity: .24;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.65) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255,55,55,.8) 1px, transparent 1.8px);
+  background-size: 137px 151px, 211px 193px;
+  background-position: 20px 30px, 80px 90px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 72%);
+  animation: particleDrift 36s linear infinite;
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 148px, 148px 0; }
+}
+@keyframes orbitTurn {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes orbitTurnReverse {
+  from { rotate: 0deg; }
+  to { rotate: -360deg; }
+}
+@keyframes lightSweep {
+  0%, 18% { left: -35%; opacity: 0; }
+  28% { opacity: .7; }
+  55% { left: 115%; opacity: 0; }
+  100% { left: 115%; opacity: 0; }
+}
+@keyframes particleDrift {
+  from { background-position: 20px 30px, 80px 90px; }
+  to { background-position: 160px -120px, -130px 240px; }
+}
+
+@media (max-width: 850px) {
+  .hero-grid { background-size: 52px 52px; opacity: .13; }
+  .hero-orbit { width: 105vw; top: 43%; }
+  .hero-orbit-two { width: 125vw; }
+  .hero-light-sweep { display: none; }
+  .hero-particles { opacity: .16; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid,
+  .hero-orbit-one,
+  .hero-orbit-two,
+  .hero-light-sweep,
+  .hero-particles {
+    animation: none !important;
+  }
+  .about-highlight,
+  .skill-card,
+  .service-card,
+  .project-card {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 
@@ -1836,9 +2071,17 @@ footer {
 
 <div class="hero" id="home">
 
-  <div class="smoke smoke-one"></div>
-  <div class="smoke smoke-two"></div>
-  <div class="smoke smoke-three"></div>
+  <div class="smoke smoke-one" aria-hidden="true"></div>
+  <div class="smoke smoke-two" aria-hidden="true"></div>
+  <div class="smoke smoke-three" aria-hidden="true"></div>
+
+  <div class="hero-atmosphere" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-orbit hero-orbit-one"></div>
+    <div class="hero-orbit hero-orbit-two"></div>
+    <div class="hero-light-sweep"></div>
+    <div class="hero-particles"></div>
+  </div>
 
 <div class="hero-name hero-name-back">
   <h1>ADNAN</h1>
