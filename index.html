@@ -1559,6 +1559,25 @@
       .skill-card { min-height: 180px; }
       .project-card { min-height: 210px; }
     }
+
+    /* FIX: keep the AI launcher and chat panel anchored to the viewport.
+       A later global stacking rule was overriding their original fixed positioning. */
+    .assistant-launcher {
+      position: fixed !important;
+      right: max(24px, env(safe-area-inset-right));
+      bottom: max(24px, env(safe-area-inset-bottom));
+      z-index: 6000 !important;
+    }
+    .assistant-window {
+      position: fixed !important;
+      z-index: 6001 !important;
+    }
+    @media (max-width: 500px) {
+      .assistant-launcher {
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(17px, env(safe-area-inset-bottom));
+      }
+    }
   </style>
 </head>
 <body>
