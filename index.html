@@ -1775,6 +1775,58 @@ footer {
  .about-highlight,.skill-card,.service-card,.project-card,.about-highlight::before,.skill-card::before,.service-card::before,.project-card::before,.about-highlight::after,.skill-card::after,.service-card::after,.project-card::after{animation:none!important;transform:none!important}
 }
 
+
+/* DISTINCT CONTINUOUS CARD MOTION — independent of hover */
+.about-highlight,.skill-card,.service-card,.project-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  transform:none;
+  transition:border-color .35s ease,box-shadow .35s ease;
+}
+.about-highlight::before,.skill-card::before,.service-card::before,.project-card::before{
+  content:"";position:absolute;inset:-65%;z-index:-1;pointer-events:none;
+  opacity:.7;transform:translate3d(0,0,0);
+}
+.about-highlight>* ,.skill-card>* ,.service-card>* ,.project-card>*{position:relative;z-index:1}
+.about-highlight::before{
+  background:conic-gradient(from 0deg,transparent 0 22%,rgba(255,35,35,.22) 30%,transparent 39% 62%,rgba(255,255,255,.08) 70%,transparent 78%);
+  animation:aboutHalo 13s linear infinite;
+}
+.skill-card::before{
+  inset:0;background:linear-gradient(112deg,transparent 10%,rgba(255,35,35,.17) 42%,rgba(255,255,255,.055) 50%,transparent 61%);
+  background-size:220% 100%;animation:skillScan 6.5s ease-in-out infinite;
+}
+.service-card::before{
+  background:radial-gradient(ellipse at 15% 50%,rgba(255,35,35,.23),transparent 42%),linear-gradient(135deg,transparent 35%,rgba(255,255,255,.07),transparent 70%);
+  animation:servicePulse 8s ease-in-out infinite alternate;
+}
+.project-card::before{
+  inset:0;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.035) 24px 25px),linear-gradient(100deg,transparent 20%,rgba(255,35,35,.2) 48%,transparent 72%);
+  background-size:100% 100%,240% 100%;animation:projectSignal 7.8s linear infinite;
+}
+.about-highlight:nth-child(2)::before{animation-delay:-4.3s}
+.about-highlight:nth-child(3)::before{animation-delay:-8.6s}
+.skill-card:nth-child(2)::before{animation-delay:-2.1s}
+.skill-card:nth-child(3)::before{animation-delay:-4.2s}
+.skill-card:nth-child(4)::before{animation-delay:-1.4s}
+.skill-card:nth-child(5)::before{animation-delay:-3.5s}
+.skill-card:nth-child(6)::before{animation-delay:-5.6s}
+.service-card:nth-child(2)::before{animation-delay:-4s}
+.service-card:nth-child(3)::before{animation-delay:-2s}
+.service-card:nth-child(4)::before{animation-delay:-6s}
+.project-card:nth-child(2)::before{animation-delay:-2.6s}
+.project-card:nth-child(3)::before{animation-delay:-5.2s}
+.about-highlight:hover,.skill-card:hover,.service-card:hover,.project-card:hover{
+  transform:none;border-color:rgba(255,37,37,.55);
+  box-shadow:0 12px 36px rgba(120,0,0,.18);
+}
+@keyframes aboutHalo{to{transform:rotate(360deg)}}
+@keyframes skillScan{0%,100%{background-position:120% 0}50%{background-position:-120% 0}}
+@keyframes servicePulse{0%{transform:translate(-7%,3%) scale(.88);opacity:.35}100%{transform:translate(7%,-3%) scale(1.12);opacity:.85}}
+@keyframes projectSignal{0%{background-position:0 0,130% 0}100%{background-position:0 0,-130% 0}}
+@media(prefers-reduced-motion:reduce){
+ .about-highlight::before,.skill-card::before,.service-card::before,.project-card::before{animation:none}
+}
+
 </style>
 </head>
 
