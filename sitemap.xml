@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://adnan-digitals.vercel.app/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://adnan-digitals.vercel.app/about.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://adnan-digitals.vercel.app/skills.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://adnan-digitals.vercel.app/services.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://adnan-digitals.vercel.app/work.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://adnan-digitals.vercel.app/contact.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://adnan-digitals.vercel.app/about</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://adnan-digitals.vercel.app/skills</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://adnan-digitals.vercel.app/services</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://adnan-digitals.vercel.app/work</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://adnan-digitals.vercel.app/contact</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
