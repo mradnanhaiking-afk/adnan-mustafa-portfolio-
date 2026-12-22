@@ -2448,6 +2448,107 @@ button, a { -webkit-tap-highlight-color:transparent; }
   }
 }
 
+
+/* ===== ADNAN CREATIVE — unified glass-depth controls ===== */
+:where(a.btn, a.cta-button, a.cta-btn, button.btn, button.cta-button, button.cta-btn,
+button.submit-btn, button.filter-btn, header .menu-btn,
+.worked-visit, .worked-live-footer a, .project-actions a) {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 1px solid rgba(255, 76, 76, .42);
+  border-radius: 7px;
+  color: #fff;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.025) 42%, rgba(120,0,0,.12)),
+    rgba(15, 17, 22, .78);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -1px 0 rgba(0,0,0,.55),
+    0 7px 18px rgba(0,0,0,.28),
+    0 0 0 1px rgba(255,255,255,.025);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .24s ease, border-color .24s ease, background .24s ease,
+              box-shadow .24s ease, color .24s ease;
+}
+:where(a.btn, a.cta-button, a.cta-btn, button.btn, button.cta-button, button.cta-btn,
+button.submit-btn, button.filter-btn, .worked-visit, .worked-live-footer a, .project-actions a)::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,.10), transparent 38%, rgba(255,40,40,.08));
+  opacity: .8;
+  pointer-events: none;
+}
+:where(a.btn, a.cta-button, a.cta-btn, button.btn, button.cta-button, button.cta-btn,
+button.submit-btn, button.filter-btn, .worked-visit, .worked-live-footer a, .project-actions a):hover {
+  color: #fff;
+  border-color: rgba(255, 70, 70, .88);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.045) 45%, rgba(255,25,25,.20)),
+    rgba(24, 15, 19, .9);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 -1px 0 rgba(0,0,0,.48),
+    0 11px 26px rgba(0,0,0,.36),
+    0 0 22px rgba(255,30,30,.16);
+  transform: translateY(-2px);
+}
+:where(a.btn, a.cta-button, a.cta-btn, button.btn, button.cta-button, button.cta-btn,
+button.submit-btn, button.filter-btn, .worked-visit, .worked-live-footer a, .project-actions a):active {
+  transform: translateY(0) scale(.985);
+  box-shadow: inset 0 2px 7px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.24);
+}
+:where(button.filter-btn.active, button.filter-btn[aria-pressed="true"]) {
+  color: #fff;
+  border-color: rgba(255,65,65,.95);
+  background: linear-gradient(135deg, rgba(255,54,54,.32), rgba(70,8,14,.78));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 18px rgba(255,30,30,.15);
+}
+header .menu-btn {
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 20px;
+}
+button.submit-btn { width: 100%; }
+button:disabled, a[aria-disabled="true"] {
+  opacity: .58;
+  cursor: not-allowed;
+  transform: none;
+}
+@media (max-width: 600px) {
+  :where(a.btn, a.cta-button, a.cta-btn, button.btn, button.cta-button, button.cta-btn,
+  button.submit-btn, button.filter-btn, .worked-visit, .worked-live-footer a, .project-actions a) {
+    min-height: 46px;
+    padding: 12px 16px;
+    font-size: 10px;
+    letter-spacing: .8px;
+    border-radius: 8px;
+  }
+  header .menu-btn { width: 42px; min-width: 42px; height: 42px; min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(a.btn, a.cta-button, a.cta-btn, button.btn, button.cta-button, button.cta-btn,
+  button.submit-btn, button.filter-btn, header .menu-btn, .worked-visit,
+  .worked-live-footer a, .project-actions a) { transition: none; }
+}
+
 </style>
 </head>
 <body>
