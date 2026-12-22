@@ -2410,6 +2410,44 @@ button, a { -webkit-tap-highlight-color:transparent; }
   }
 }
 
+
+/* MOBILE PERFORMANCE PASS — lighter reveal and predictable scrolling */
+@media (max-width: 750px) {
+  html { scroll-behavior: smooth; }
+  header { backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important; }
+  .intro, .intro video { transition-duration: .85s !important; }
+  .intro.is-leaving video { transform: scale(1.015) !important; }
+  html.intro-revealing .hero-name-back { animation-duration: .72s !important; }
+  html.intro-revealing .hero-photo { animation-duration: .78s !important; }
+  html.intro-revealing .hero-name-front,
+  html.intro-revealing header { animation-duration: .65s !important; }
+  html.intro-revealing .hero-content { animation-duration: .72s !important; }
+  /* Blur filters are expensive on mid-range phones; keep the same reveal without them. */
+  @keyframes mobileTitleReveal {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(1.035); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @keyframes mobilePhotoReveal {
+    from { opacity: 0; transform: translate(-50%, 18px) scale(.99); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  }
+  @keyframes mobileDetailReveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  html.intro-revealing .hero-name-back { animation-name: mobileTitleReveal !important; }
+  html.intro-revealing .hero-photo { animation-name: mobilePhotoReveal !important; }
+  html.intro-revealing .hero-content { animation-name: mobileDetailReveal !important; }
+}
+@media (max-width: 750px) and (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2745,22 +2783,30 @@ button, a { -webkit-tap-highlight-color:transparent; }
       let width, height, columns, drops, speeds, chars, trails;
       let animationRunning = false;
       let animationFrameId = null;
+      let lastFrameTime = 0;
 
       const CHAR_SET = "01";
-      const FONT_SIZE = 17;
-      const COLUMN_GAP = 14; // denser
+      const IS_MOBILE = window.matchMedia("(max-width: 750px), (pointer: coarse)").matches;
+      const FONT_SIZE = IS_MOBILE ? 13 : 17;
+      const COLUMN_GAP = IS_MOBILE ? 28 : 14;
+      const FRAME_INTERVAL = IS_MOBILE ? 1000 / 30 : 1000 / 60;
 
       function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
         columns = Math.floor(width / COLUMN_GAP) + 1;
         drops = new Array(columns).fill(0).map(() => Math.random() * -100);
-        speeds = new Array(columns).fill(0).map(() => 0.55 + Math.random() * 0.9);
+        speeds = new Array(columns).fill(0).map(() => 0.45 + Math.random() * (IS_MOBILE ? 0.45 : 0.9));
         chars = new Array(columns).fill(0).map(() => CHAR_SET[Math.random() > 0.5 ? 1 : 0]);
-        trails = new Array(columns).fill(0).map(() => 8 + Math.floor(Math.random() * 14));
+        trails = new Array(columns).fill(0).map(() => (IS_MOBILE ? 4 : 8) + Math.floor(Math.random() * (IS_MOBILE ? 5 : 14)));
       }
 
-      function draw() {
+      function draw(timestamp = 0) {
+        if (timestamp - lastFrameTime < FRAME_INTERVAL) {
+          if (animationRunning) animationFrameId = requestAnimationFrame(draw);
+          return;
+        }
+        lastFrameTime = timestamp;
         // Stronger trail persistence
         ctx.fillStyle = "rgba(5, 5, 5, 0.065)";
         ctx.fillRect(0, 0, width, height);
@@ -2788,13 +2834,13 @@ button, a { -webkit-tap-highlight-color:transparent; }
           const headAlpha = 0.85 + Math.random() * 0.15;
           ctx.fillStyle = `rgba(255, 70, 80, ${headAlpha})`;
           ctx.shadowColor = "rgba(255, 30, 45, 0.95)";
-          ctx.shadowBlur = 16;
+          ctx.shadowBlur = IS_MOBILE ? 0 : 16;
           ctx.fillText(chars[i], x, y);
 
           // Occasional white-hot flash
           if (Math.random() > 0.97) {
             ctx.fillStyle = "rgba(255, 210, 215, 1)";
-            ctx.shadowBlur = 22;
+            ctx.shadowBlur = IS_MOBILE ? 0 : 22;
             ctx.fillText(chars[i], x, y);
           }
 
@@ -2841,9 +2887,13 @@ button, a { -webkit-tap-highlight-color:transparent; }
       }
 
       resize();
-      window.addEventListener("resize", resize);
+      window.addEventListener("resize", resize, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else if (!document.documentElement.classList.contains("intro-first-visit")) start();
+      });
       window.portfolioBackgroundAnimation = { start, stop };
-      start();
+      if (!document.documentElement.classList.contains("intro-first-visit")) start();
     })();
 
     /* Mouse glow on cards */
@@ -2899,6 +2949,7 @@ button, a { -webkit-tap-highlight-color:transparent; }
         window.setTimeout(() => {
           video.pause();
           intro.remove();
+          if (window.portfolioBackgroundAnimation) window.portfolioBackgroundAnimation.start();
         }, 1450);
       }
       const startIntro = () => {
