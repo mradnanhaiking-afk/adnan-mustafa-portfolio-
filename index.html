@@ -2383,6 +2383,33 @@ button, a { -webkit-tap-highlight-color:transparent; }
   }
 }
 
+
+/* MOBILE PORTRAIT TEXT POSITION — chest + headline lift */
+@media (max-width: 600px) and (orientation: portrait) {
+  /* Move MUSTAFA onto the upper chest, not the stomach/waist. */
+  .hero-name-front {
+    top: 43% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 8 !important;
+  }
+  /* Lift the complete headline/copy/button group for more breathing room. */
+  .hero-content {
+    bottom: max(54px, calc(env(safe-area-inset-bottom) + 42px)) !important;
+  }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .hero-name-front { top: 43% !important; }
+  .hero-content {
+    bottom: max(48px, calc(env(safe-area-inset-bottom) + 36px)) !important;
+  }
+}
+@media (max-height: 740px) and (max-width: 600px) and (orientation: portrait) {
+  .hero-name-front { top: 43% !important; }
+  .hero-content {
+    bottom: max(46px, calc(env(safe-area-inset-bottom) + 34px)) !important;
+  }
+}
+
 </style>
 </head>
 <body>
