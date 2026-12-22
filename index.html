@@ -2332,6 +2332,57 @@ button, a { -webkit-tap-highlight-color:transparent; }
   .hero-content { bottom: max(14px, env(safe-area-inset-bottom)) !important; }
 }
 
+
+/* MOBILE CHEST TITLE + CTA ALIGNMENT — final override */
+@media (max-width: 600px) and (orientation: portrait) {
+  /* Keep the surname over the upper torso, not down near the waist. */
+  .hero-name-front {
+    top: 50% !important;
+    z-index: 6 !important;
+  }
+  .hero-name-front span {
+    font-size: clamp(13px, 3.7vw, 17px) !important;
+    letter-spacing: clamp(6px, 2.1vw, 10px) !important;
+    padding-left: 7px !important;
+  }
+
+  /* Two balanced, tappable CTAs; no squeezed text or uneven button widths. */
+  .hero-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+  }
+  .hero-actions .btn {
+    display: inline-flex !important;
+    flex: 1 1 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 10px 7px !important;
+    font-size: clamp(8px, 2.25vw, 10px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: .45px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    border-radius: 2px !important;
+  }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .hero-name-front { top: 50% !important; }
+  .hero-actions { gap: 7px !important; }
+  .hero-actions .btn {
+    min-height: 42px !important;
+    padding: 9px 5px !important;
+    font-size: 8px !important;
+    letter-spacing: .25px !important;
+  }
+}
+
 </style>
 </head>
 <body>
