@@ -2098,6 +2098,70 @@ button, a { -webkit-tap-highlight-color:transparent; }
   html:focus-within { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* HOME HERO — dedicated phone composition */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100svh !important;
+    height: 100svh !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+  .hero-name-back { top: 32% !important; }
+  .hero-name h1 {
+    font-size: clamp(104px, 27vw, 174px) !important;
+    letter-spacing: 0 !important;
+    line-height: .82 !important;
+  }
+  .hero-photo {
+    width: min(94vw, 430px) !important;
+    height: 70% !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+  .hero-name-front { top: 51% !important; }
+  .hero-name-front span {
+    font-size: 11px !important;
+    letter-spacing: clamp(6px, 2vw, 10px) !important;
+    padding-left: 8px !important;
+  }
+  .hero-content {
+    left: 6% !important;
+    right: 6% !important;
+    bottom: 7% !important;
+    width: 88% !important;
+    max-width: 440px !important;
+  }
+  .hero-content .eyebrow {
+    font-size: 8px !important;
+    letter-spacing: 2.2px !important;
+    margin-bottom: 9px !important;
+  }
+  .hero-content h2 {
+    font-size: clamp(21px, 6vw, 29px) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 8px !important;
+  }
+  .hero-content p {
+    max-width: 330px !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+  }
+  .hero-actions { margin-top: 13px !important; gap: 8px !important; }
+  .hero-actions .btn { padding: 10px 13px !important; font-size: 9px !important; letter-spacing: .8px !important; }
+  .hero-index { display: none !important; }
+  .scroll-indicator { display: none !important; }
+  .hero::after { height: 28% !important; }
+}
+@media (max-width: 390px) {
+  .hero-name-back { top: 30% !important; }
+  .hero-name h1 { font-size: 27vw !important; }
+  .hero-photo { height: 66% !important; width: 100vw !important; }
+  .hero-name-front { top: 49% !important; }
+  .hero-content { bottom: 6% !important; }
+  .hero-content p { max-width: 100% !important; }
+}
 </style>
 </head>
 <body>
