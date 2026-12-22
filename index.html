@@ -143,8 +143,7 @@
 
     /* CINEMATIC INTRO — standalone opening, then seamless site reveal */
     body > :not(#cinematic-intro) {
-      transition: opacity 1.45s cubic-bezier(.22,.61,.36,1),
-                  visibility 0s linear 1.45s;
+      transition: opacity 1.45s cubic-bezier(.22,.61,.36,1);
     }
     html.intro-first-visit body > :not(#cinematic-intro) {
       opacity: 0;
