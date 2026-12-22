@@ -2398,14 +2398,12 @@ button, a { -webkit-tap-highlight-color:transparent; }
       }
       document.body.classList.add("intro-active");
       let finished = false;
-      const safetyTimer = window.setTimeout(finishIntro, 11000);
       function finishIntro() {
         if (finished) return;
         finished = true;
-        window.clearTimeout(safetyTimer);
 
-        // Start both sides of the hand-off in the same frame:
-        // the video exits while the real homepage fades and settles into place.
+        // Never cut the intro by a timer: reveal the homepage only after
+        // the complete video has reached its natural end.
         intro.classList.add("is-leaving");
         document.body.classList.remove("intro-active");
         document.documentElement.classList.add("intro-revealing");
@@ -2416,11 +2414,17 @@ button, a { -webkit-tap-highlight-color:transparent; }
           intro.remove();
         }, 1450);
       }
+      const startIntro = () => {
+        video.play().catch(() => {
+          // Autoplay may be blocked; keep the intro visible and retry on interaction.
+        });
+      };
       video.addEventListener("ended", finishIntro, { once: true });
       video.addEventListener("error", finishIntro, { once: true });
+      intro.addEventListener("pointerdown", startIntro, { once: true });
       video.preload = "auto";
       video.load();
-      video.play().catch(() => finishIntro());
+      startIntro();
     })();
 
     /* AI Chat System */
